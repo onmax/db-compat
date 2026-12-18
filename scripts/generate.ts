@@ -133,7 +133,8 @@ async function generate() {
           }
           const existing = existingData?.__meta?.targets?.[id]
           const changed = existing?.version !== version
-          if (changed) anyTargetChanged = true
+          if (changed)
+            anyTargetChanged = true
           return [id, { driver: def.driver, version, dialect: def.dialect, generatedAt: changed ? now : (existing?.generatedAt ?? now) }]
         })),
       } as CompatibilityDataV2['__meta']['targets'],
@@ -158,9 +159,10 @@ async function generate() {
     }
   }
 
-  if (anyTargetChanged) v2.__meta.generatedAt = now
+  if (anyTargetChanged)
+    v2.__meta.generatedAt = now
 
-  writeFileSync(outPath, JSON.stringify(v2, null, 2))
+  writeFileSync(outPath, `${JSON.stringify(v2, null, 2)}\n`)
   consola.success(`Results written to ${outPath}`)
 
   for (const [target, caps] of Object.entries(results)) {
