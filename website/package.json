@@ -14,8 +14,6 @@
     "@nuxt/icon": "catalog:nuxt",
     "@nuxt/ui": "catalog:nuxt",
     "@nuxtjs/seo": "catalog:",
-    "@vueuse/core": "catalog:nuxt",
-    "@vueuse/nuxt": "catalog:nuxt",
     "db-compat-data": "workspace:^",
     "nuxt": "catalog:nuxt",
     "reka-ui": "catalog:nuxt",

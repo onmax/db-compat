@@ -13,8 +13,7 @@
     "generate": "bash scripts/generate.sh",
     "generate:node": "tsx scripts/generate.ts",
     "generate:d1": "tsx scripts/generate-d1.ts",
-    "generate:hyperdrive": "tsx scripts/generate-hyperdrive.ts",
-    "generate:types": "tsx scripts/generate-types.ts"
+    "generate:hyperdrive": "tsx scripts/generate-hyperdrive.ts"
   },
   "devDependencies": {
     "@antfu/eslint-config": "catalog:lint",
@@ -26,7 +25,6 @@
     "@types/pg": "catalog:",
     "better-sqlite3": "catalog:db",
     "consola": "catalog:",
-    "defu": "catalog:",
     "eslint": "catalog:lint",
     "miniflare": "catalog:",
     "mysql2": "catalog:db",
