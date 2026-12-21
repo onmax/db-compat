@@ -50,9 +50,6 @@ catalogs:
     consola:
       specifier: ^3.4.2
       version: 3.4.2
-    defu:
-      specifier: ^6.1.4
-      version: 6.1.4
     miniflare:
       specifier: ^4.20260128.0
       version: 4.20260128.0
@@ -79,12 +76,6 @@ catalogs:
     '@nuxt/ui':
       specifier: ^4.4.0
       version: 4.4.0
-    '@vueuse/core':
-      specifier: ^14.1.0
-      version: 14.1.0
-    '@vueuse/nuxt':
-      specifier: ^14.1.0
-      version: 14.1.0
     nuxt:
       specifier: ^4.3.0
       version: 4.3.0
@@ -134,9 +125,6 @@ importers:
       consola:
         specifier: 'catalog:'
         version: 3.4.2
-      defu:
-        specifier: 'catalog:'
-        version: 6.1.4
       eslint:
         specifier: catalog:lint
         version: 9.39.2(jiti@2.6.1)
@@ -194,12 +182,6 @@ importers:
       '@nuxtjs/seo':
         specifier: 'catalog:'
         version: 3.4.0(@planetscale/database@1.19.0)(@unhead/vue@2.1.2(vue@3.5.27(typescript@5.9.3)))(db0@0.3.4(@electric-sql/pglite@0.2.17)(@libsql/client@0.14.0)(better-sqlite3@11.10.0)(mysql2@3.16.2)(sqlite3@5.1.7))(ioredis@5.9.2)(magicast@0.5.1)(rollup@4.57.1)(unhead@2.1.2)(unstorage@1.17.4(@planetscale/database@1.19.0)(db0@0.3.4(@electric-sql/pglite@0.2.17)(@libsql/client@0.14.0)(better-sqlite3@11.10.0)(mysql2@3.16.2)(sqlite3@5.1.7))(ioredis@5.9.2))(vite@7.3.1(@types/node@22.19.7)(jiti@2.6.1)(lightningcss@1.31.1)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))(vue@3.5.27(typescript@5.9.3))(zod@3.25.76)
-      '@vueuse/core':
-        specifier: catalog:nuxt
-        version: 14.1.0(vue@3.5.27(typescript@5.9.3))
-      '@vueuse/nuxt':
-        specifier: catalog:nuxt
-        version: 14.1.0(magicast@0.5.1)(nuxt@4.3.0(@electric-sql/pglite@0.2.17)(@libsql/client@0.14.0)(@parcel/watcher@2.5.6)(@planetscale/database@1.19.0)(@types/node@22.19.7)(@vue/compiler-sfc@3.5.27)(better-sqlite3@11.10.0)(cac@6.7.14)(db0@0.3.4(@electric-sql/pglite@0.2.17)(@libsql/client@0.14.0)(better-sqlite3@11.10.0)(mysql2@3.16.2)(sqlite3@5.1.7))(encoding@0.1.13)(eslint@9.39.2(jiti@2.6.1))(ioredis@5.9.2)(lightningcss@1.31.1)(magicast@0.5.1)(mysql2@3.16.2)(optionator@0.9.4)(rolldown@1.0.0-beta.45)(rollup@4.57.1)(sqlite3@5.1.7)(terser@5.46.0)(tsx@4.21.0)(typescript@5.9.3)(vite@7.3.1(@types/node@22.19.7)(jiti@2.6.1)(lightningcss@1.31.1)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))(yaml@2.8.2))(vue@3.5.27(typescript@5.9.3))
       db-compat-data:
         specifier: workspace:^
         version: link:../packages/data
@@ -2986,12 +2968,6 @@ packages:
 
   '@vueuse/metadata@14.1.0':
     resolution: {integrity: sha512-7hK4g015rWn2PhKcZ99NyT+ZD9sbwm7SGvp7k+k+rKGWnLjS/oQozoIZzWfCewSUeBmnJkIb+CNr7Zc/EyRnnA==}
-
-  '@vueuse/nuxt@14.1.0':
-    resolution: {integrity: sha512-zw8WSgRrdtsA1daqlFl5ojoTJnvWad/IbMIcHw4EN8Wci09koeFfh5/oKbkKeIQ3gzihvr9x0bu8BVz8Z2auSg==}
-    peerDependencies:
-      nuxt: ^3.0.0 || ^4.0.0-0
-      vue: ^3.5.0
 
   '@vueuse/shared@10.11.1':
     resolution: {integrity: sha512-LHpC8711VFZlDaYUXEBbFBCQ7GS3dVU9mjOhhMhXP6txTV4EhYQg/KGnQuvt/sPAtoUKq7VVUnL6mVtFoL42sA==}
@@ -10548,17 +10524,6 @@ snapshots:
   '@vueuse/metadata@12.8.2': {}
 
   '@vueuse/metadata@14.1.0': {}
-
-  '@vueuse/nuxt@14.1.0(magicast@0.5.1)(nuxt@4.3.0(@electric-sql/pglite@0.2.17)(@libsql/client@0.14.0)(@parcel/watcher@2.5.6)(@planetscale/database@1.19.0)(@types/node@22.19.7)(@vue/compiler-sfc@3.5.27)(better-sqlite3@11.10.0)(cac@6.7.14)(db0@0.3.4(@electric-sql/pglite@0.2.17)(@libsql/client@0.14.0)(better-sqlite3@11.10.0)(mysql2@3.16.2)(sqlite3@5.1.7))(encoding@0.1.13)(eslint@9.39.2(jiti@2.6.1))(ioredis@5.9.2)(lightningcss@1.31.1)(magicast@0.5.1)(mysql2@3.16.2)(optionator@0.9.4)(rolldown@1.0.0-beta.45)(rollup@4.57.1)(sqlite3@5.1.7)(terser@5.46.0)(tsx@4.21.0)(typescript@5.9.3)(vite@7.3.1(@types/node@22.19.7)(jiti@2.6.1)(lightningcss@1.31.1)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))(yaml@2.8.2))(vue@3.5.27(typescript@5.9.3))':
-    dependencies:
-      '@nuxt/kit': 4.3.0(magicast@0.5.1)
-      '@vueuse/core': 14.1.0(vue@3.5.27(typescript@5.9.3))
-      '@vueuse/metadata': 14.1.0
-      local-pkg: 1.1.2
-      nuxt: 4.3.0(@electric-sql/pglite@0.2.17)(@libsql/client@0.14.0)(@parcel/watcher@2.5.6)(@planetscale/database@1.19.0)(@types/node@22.19.7)(@vue/compiler-sfc@3.5.27)(better-sqlite3@11.10.0)(cac@6.7.14)(db0@0.3.4(@electric-sql/pglite@0.2.17)(@libsql/client@0.14.0)(better-sqlite3@11.10.0)(mysql2@3.16.2)(sqlite3@5.1.7))(encoding@0.1.13)(eslint@9.39.2(jiti@2.6.1))(ioredis@5.9.2)(lightningcss@1.31.1)(magicast@0.5.1)(mysql2@3.16.2)(optionator@0.9.4)(rolldown@1.0.0-beta.45)(rollup@4.57.1)(sqlite3@5.1.7)(terser@5.46.0)(tsx@4.21.0)(typescript@5.9.3)(vite@7.3.1(@types/node@22.19.7)(jiti@2.6.1)(lightningcss@1.31.1)(terser@5.46.0)(tsx@4.21.0)(yaml@2.8.2))(yaml@2.8.2)
-      vue: 3.5.27(typescript@5.9.3)
-    transitivePeerDependencies:
-      - magicast
 
   '@vueuse/shared@10.11.1(vue@3.5.27(typescript@5.9.3))':
     dependencies:
