@@ -5,6 +5,7 @@ export default defineConfig({
     globals: true,
     testTimeout: 30000,
     projects: [
+      { extends: true, test: { name: 'unit', include: ['tests/data.test.ts'] } },
       { extends: true, test: { name: 'better-sqlite3', include: ['tests/targets/better-sqlite3.test.ts'] } },
       { extends: true, test: { name: 'libsql', include: ['tests/targets/libsql.test.ts'] } },
       { extends: true, test: { name: 'pglite', include: ['tests/targets/pglite.test.ts'] } },
