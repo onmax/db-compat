@@ -171,4 +171,8 @@ async function generate() {
   }
 }
 
-generate().catch(consola.error)
+generate().catch((error) => {
+  consola.error(error)
+  // generate.sh and the workflow stop on a failed run instead of publishing the previous data as fresh.
+  process.exitCode = 1
+})
