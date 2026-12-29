@@ -93,7 +93,9 @@ function moveFocus(event: KeyboardEvent) {
         <table class="w-full table-fixed border-separate border-spacing-0 text-sm" @keydown="moveFocus" @focusin="revealCell">
           <colgroup>
             <col class="w-[var(--label)]">
-            <col v-for="{ target } in columns" :key="target.id" class="w-[4.875rem]">
+          </colgroup>
+          <colgroup v-for="group in dialects" :key="group.label">
+            <col v-for="target in group.targets" :key="target.id" class="w-[4.875rem]">
           </colgroup>
           <thead class="sticky top-0 z-10 bg-bg-subtle">
             <tr>

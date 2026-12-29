@@ -61,6 +61,9 @@ const links: Record<TargetDefinition['id'], { repo: string, docs: string }> = {
           <p class="font-mono">
             {{ meta.driver }} · {{ meta.version }}
           </p>
+          <p v-if="selection.target.id.startsWith('hyperdrive-')" class="my-2">
+            These tests use a mock Hyperdrive binding and connect directly to the database.
+          </p>
           <p>{{ meta.dialect }} · Generated <NuxtTime :datetime="meta.generatedAt" date-style="medium" /></p>
         </template>
         <p v-else>
