@@ -15,5 +15,5 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: 22, cache: pnpm}
       - run: pnpm install
-      - run: pnpm build
+      - run: pnpm -C website build
       - run: pnpm dlx pkg-pr-new publish ./packages/data
