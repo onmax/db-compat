@@ -125,7 +125,7 @@ jobs:
           MYSQL_URL: mysql://root:mysql@localhost:3306/test
 
   generate:
-    needs: [test, test-d1, test-bun, test-postgresql, test-mysql]
+    needs: [test-d1, test-bun]
     runs-on: ubuntu-latest
     services:
       postgres:
