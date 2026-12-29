@@ -36,7 +36,7 @@ const links: Record<TargetDefinition['id'], { repo: string, docs: string }> = {
 </script>
 
 <template>
-  <dialog ref="dialog" aria-labelledby="driver-title" class="m-auto w-96 max-w-[calc(100%-2rem)] rounded-lg border border-border bg-bg p-5 text-fg backdrop:bg-black/40 [overflow-wrap:anywhere]">
+  <dialog ref="dialog" closedby="any" aria-labelledby="driver-title" class="m-auto w-96 max-w-[calc(100%-2rem)] rounded-lg border border-border bg-bg p-5 text-fg backdrop:bg-black/40 [overflow-wrap:anywhere]">
     <template v-if="selection">
       <div class="flex items-start justify-between gap-3">
         <h2 id="driver-title" class="font-mono font-medium">
@@ -64,7 +64,7 @@ const links: Record<TargetDefinition['id'], { repo: string, docs: string }> = {
           <p v-if="selection.target.id.startsWith('hyperdrive-')" class="my-2">
             These tests use a mock Hyperdrive binding and connect directly to the database.
           </p>
-          <p>{{ meta.dialect }} · Generated <NuxtTime :datetime="meta.generatedAt" date-style="medium" /></p>
+          <p>{{ meta.dialect }} · Generated <NuxtTime :datetime="meta.generatedAt" locale="en" date-style="medium" /></p>
         </template>
         <p v-else>
           No test data for this driver.

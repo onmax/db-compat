@@ -14,9 +14,9 @@ const dialects = [
   { label: 'MySQL', targets: getTargetsByDialect('mysql') },
 ].filter(group => group.targets.length)
 
-const columns = dialects.flatMap(({ targets }) => targets.map((target, index) => ({
+const columns = dialects.flatMap(({ targets }, groupIndex) => targets.map((target, index) => ({
   target,
-  startsDialect: index === 0,
+  startsDialect: index === 0 && groupIndex > 0,
 })))
 
 const labels = props.db0 ? ['Yes', 'No', 'No data'] as const : ['Passed', 'Failed', 'No data'] as const
@@ -95,14 +95,14 @@ function moveFocus(event: KeyboardEvent) {
             <col class="w-[var(--label)]">
           </colgroup>
           <colgroup v-for="group in dialects" :key="group.label">
-            <col v-for="target in group.targets" :key="target.id" class="w-[4.875rem]">
+            <col v-for="target in group.targets" :key="target.id" class="w-[5.25rem]">
           </colgroup>
           <thead class="sticky top-0 z-10 bg-bg-subtle">
             <tr>
-              <th rowspan="2" scope="col" class="sticky left-0 z-10 bg-bg-subtle px-3 text-left font-medium">
+              <th rowspan="2" scope="col" class="sticky left-0 z-10 border-r border-border bg-bg-subtle px-3 text-left font-medium">
                 Capability
               </th>
-              <th v-for="group in dialects" :key="group.label" :colspan="group.targets.length" scope="colgroup" class="border-l border-border py-2 text-left text-xs font-medium">
+              <th v-for="(group, index) in dialects" :key="group.label" :class="{ 'border-l': index > 0 }" :colspan="group.targets.length" scope="colgroup" class="border-border py-2 text-left text-xs font-medium">
                 <span class="sticky left-[var(--label)] inline-block px-2">{{ group.label }}</span>
               </th>
             </tr>
@@ -121,8 +121,8 @@ function moveFocus(event: KeyboardEvent) {
               </th>
             </tr>
             <tr v-for="row in group.rows" :key="row.key" class="group hover:bg-bg-subtle focus-within:bg-bg-subtle">
-              <th scope="row" class="sticky left-0 border-t border-border-subtle bg-bg px-3 py-2 text-left font-normal group-hover:bg-bg-subtle group-focus-within:bg-bg-subtle">
-                <span class="font-mono text-xs">{{ row.key }}</span>
+              <th scope="row" class="sticky left-0 border-r border-r-border border-t border-border-subtle bg-bg px-3 py-2 text-left font-normal group-hover:bg-bg-subtle group-focus-within:bg-bg-subtle">
+                <span class="font-mono text-xs"><template v-for="(part, i) in row.key.split(/(?<=_)|(?<=[a-z])(?=[A-Z])/)" :key="i"><wbr v-if="i">{{ part }}</template></span>
                 <span class="block text-xs text-fg-muted">{{ row.description }}</span>
               </th>
               <td v-for="cell in row.cells" :key="cell.target.id" class="border-t border-border-subtle" :class="{ 'border-l border-l-border': cell.startsDialect }">
@@ -141,7 +141,7 @@ function moveFocus(event: KeyboardEvent) {
       <DriverDetails ref="details" />
     </main>
     <footer id="sources" tabindex="-1" class="flex flex-wrap gap-x-5 py-5 text-sm text-fg-muted">
-      <span>Generated <NuxtTime :datetime="compatData.__meta.generatedAt" date-style="medium" /></span>
+      <span>Generated <NuxtTime :datetime="compatData.__meta.generatedAt" locale="en" date-style="medium" /></span>
       <a href="https://unjs.io">UnJS</a>
       <a href="https://github.com/onmax/db-compat">GitHub</a>
     </footer>
@@ -155,6 +155,7 @@ function moveFocus(event: KeyboardEvent) {
   scroll-padding: 7rem 0 0 var(--label);
   overflow-wrap: anywhere;
 }
+thead { box-shadow: 0 1px var(--border); }
 table button {
   width: 100%;
   min-height: 3rem;
