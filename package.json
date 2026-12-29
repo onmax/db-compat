@@ -9,7 +9,7 @@
     "test:target": "vitest run --project",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && pnpm -C website typecheck",
     "generate": "bash scripts/generate.sh",
     "generate:node": "tsx scripts/generate.ts",
     "generate:d1": "tsx scripts/generate-d1.ts",

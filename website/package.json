@@ -6,6 +6,7 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
+    "typecheck": "pnpm -C ../packages/data build && nuxt typecheck",
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
@@ -20,5 +21,9 @@
     "nuxt": "catalog:nuxt",
     "reka-ui": "catalog:nuxt",
     "tailwindcss": "catalog:nuxt"
+  },
+  "devDependencies": {
+    "typescript": "catalog:types",
+    "vue-tsc": "catalog:types"
   }
 }

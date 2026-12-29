@@ -1,7 +1,3 @@
-<script setup lang="ts">
-defineOgImageComponent()
-</script>
-
 <template>
   <div class="flex h-full w-full flex-col items-center justify-center bg-[#0a0a0a] p-16">
     <h1 class="font-mono text-7xl font-bold text-white">db-compat</h1>
