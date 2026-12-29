@@ -26,7 +26,7 @@ jobs:
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with: {node-version: 22, cache: pnpm}
-      - run: pnpm install
+      - run: pnpm --filter db-compat --filter db-compat-data install --frozen-lockfile
       - run: pnpm typecheck
 
   test:
@@ -39,7 +39,7 @@ jobs:
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with: {node-version: 22, cache: pnpm}
-      - run: pnpm install
+      - run: pnpm --filter db-compat --filter db-compat-data install --frozen-lockfile
       - run: pnpm test:target ${{ matrix.target }}
 
   test-d1:
@@ -49,7 +49,7 @@ jobs:
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with: {node-version: 22, cache: pnpm}
-      - run: pnpm install
+      - run: pnpm --filter db-compat --filter db-compat-data install --frozen-lockfile
       - run: pnpm generate:d1
       - uses: actions/upload-artifact@v4
         with:
@@ -65,7 +65,7 @@ jobs:
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with: {node-version: 22, cache: pnpm}
-      - run: pnpm install
+      - run: pnpm --filter db-compat --filter db-compat-data install --frozen-lockfile
       - run: bun run scripts/generate-bun.ts
         env:
           BUN_RESULTS_PATH: .bun-results.json
@@ -95,7 +95,7 @@ jobs:
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with: {node-version: 22, cache: pnpm}
-      - run: pnpm install
+      - run: pnpm --filter db-compat --filter db-compat-data install --frozen-lockfile
       - run: pnpm test:target postgresql
         env:
           POSTGRESQL_URL: postgres://postgres:postgres@localhost:5432/test
@@ -119,7 +119,7 @@ jobs:
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with: {node-version: 22, cache: pnpm}
-      - run: pnpm install
+      - run: pnpm --filter db-compat --filter db-compat-data install --frozen-lockfile
       - run: pnpm test:target mysql2
         env:
           MYSQL_URL: mysql://root:mysql@localhost:3306/test
@@ -164,7 +164,7 @@ jobs:
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with: {node-version: 22, cache: pnpm}
-      - run: pnpm install
+      - run: pnpm --filter db-compat --filter db-compat-data install --frozen-lockfile
       - run: pnpm generate:node
         env:
           POSTGRESQL_URL: postgres://postgres:postgres@localhost:5432/test
