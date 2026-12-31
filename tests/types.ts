@@ -1,8 +1,8 @@
-import type { CapabilityCategory, CapabilityResult } from '../packages/data/src/types'
+import type { CapabilityCategory, CapabilityId, CapabilityResult } from '../packages/data/src/types'
 import type { TestDriver } from './drivers/types'
 
 export interface CapabilityTest {
-  id: string
+  id: CapabilityId
   category: CapabilityCategory
   description: string
   test: (driver: TestDriver) => Promise<CapabilityResult>

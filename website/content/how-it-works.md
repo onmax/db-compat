@@ -11,7 +11,7 @@ Each capability in the matrix represents a specific SQL feature test:
 3. **Real Databases** - Tests run against actual database instances (in-memory or Docker containers)
 4. **Structured Results** - Results are stored in `packages/data/data.json` and rendered in this matrix
 
-A gray dash means there is no test result. D1 runs locally in Miniflare. PlanetScale and Hyperdrive have no results because they require hosted services.
+A gray dash means there is no test result. D1 runs locally in Miniflare and reports the workerd runtime version. The other targets report their database engine version. PlanetScale and Hyperdrive have no results because they require hosted services.
 
 ## Test Categories
 
@@ -42,8 +42,11 @@ A gray dash means there is no test result. D1 runs locally in Miniflare. PlanetS
 ### Running Tests Locally
 
 ```bash
-pnpm install
+pnpm install --frozen-lockfile
 pnpm generate
+pnpm generate --check
 ```
 
-Some targets require Docker or external databases. Check the README for specific requirements.
+Use x86-64 Linux, Docker Compose, and the Node and Bun versions pinned in the `matrix-data` CI job. The generator starts disposable PostgreSQL and MySQL containers using the image digests in `docker-compose.yml`.
+
+Regenerate and commit `packages/data/data.json` when you change a probe, update an engine image digest or toolchain version, or update a database dependency in the lockfile. CI runs all nine local targets and compares their results and versions with the committed file.

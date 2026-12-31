@@ -13,7 +13,7 @@ export const targets: TargetDefinition[] = [
   { id: 'bun-sqlite', name: 'Bun SQLite', dialect: 'sqlite', driver: 'bun:sqlite' },
   { id: 'node-sqlite', name: 'Node SQLite', dialect: 'sqlite', driver: 'node:sqlite' },
   { id: 'sqlite3', name: 'sqlite3', dialect: 'sqlite', driver: 'sqlite3' },
-  { id: 'cloudflare-d1', name: 'Cloudflare D1', dialect: 'sqlite', driver: 'D1' },
+  { id: 'cloudflare-d1', name: 'Cloudflare D1 (local Miniflare)', dialect: 'sqlite', driver: 'D1' },
   // PostgreSQL
   { id: 'pglite', name: 'PGlite', dialect: 'postgresql', driver: '@electric-sql/pglite' },
   { id: 'postgresql', name: 'PostgreSQL', dialect: 'postgresql', driver: 'pg' },
