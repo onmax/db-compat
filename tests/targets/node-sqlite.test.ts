@@ -6,5 +6,6 @@ const nodeMajor = typeof process.versions.node === 'string' ? Number.parseInt(pr
 testTarget({
   name: 'node-sqlite',
   createDriver: createNodeSqliteDriver,
+  expected: { type_bigint: true },
   skipReason: nodeMajor < 22 ? 'Node.js 22+ required for node:sqlite' : undefined,
 })

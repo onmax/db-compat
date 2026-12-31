@@ -1,15 +1,16 @@
 import type { TestDriver } from './types'
 import pg from 'pg'
 
-export function createPgDriver(connectionString: string): TestDriver {
-  const pool = new pg.Pool({ connectionString })
+export async function createPgDriver(connectionString: string): Promise<TestDriver> {
+  const client = new pg.Client({ connectionString })
+  await client.connect()
   return {
     dialect: 'postgresql',
-    async exec(sql) { await pool.query(sql) },
+    async exec(sql) { await client.query(sql) },
     async query(sql, params = []) {
-      const result = await pool.query(sql, params)
+      const result = await client.query(sql, params)
       return { rows: result.rows }
     },
-    async close() { await pool.end() },
+    async close() { await client.end() },
   }
 }

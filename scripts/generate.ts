@@ -52,7 +52,7 @@ async function generate() {
 
   if (shouldRun('postgresql') && process.env.POSTGRESQL_URL) {
     consola.start('Testing postgresql...')
-    const driver = createPgDriver(process.env.POSTGRESQL_URL)
+    const driver = await createPgDriver(process.env.POSTGRESQL_URL)
     results.postgresql = await runAllTests(driver)
     await driver.close()
   }
