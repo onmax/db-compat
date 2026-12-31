@@ -19,15 +19,17 @@ export type TestResults = Record<CapabilityId, CapabilityResult>
 export async function runAllTests(driver: TestDriver): Promise<TestResults> {
   const results: Partial<TestResults> = {}
   for (const cap of capabilities) {
+    let result: CapabilityResult
     try {
-      results[cap.id as CapabilityId] = await cap.test(driver)
+      result = await cap.test(driver)
     }
     catch (error) {
-      const msg = (error as Error).message
-      if (isInfraError(msg))
-        throw new Error(`Infrastructure error: ${msg}`)
-      results[cap.id as CapabilityId] = { supported: false, error: msg }
+      result = { supported: false, error: (error as Error).message }
     }
+    // Capability tests catch their own errors, so a database that is down comes back as an unsupported result.
+    if (result.error && isInfraError(result.error))
+      throw new Error(`Infrastructure error: ${result.error}`)
+    results[cap.id as CapabilityId] = result
   }
   return results as TestResults
 }
