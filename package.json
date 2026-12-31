@@ -13,14 +13,12 @@
     "generate": "bash scripts/generate.sh",
     "generate:node": "tsx scripts/generate.ts",
     "generate:d1": "tsx scripts/generate-d1.ts",
-    "generate:hyperdrive": "tsx scripts/generate-hyperdrive.ts",
     "generate:types": "tsx scripts/generate-types.ts"
   },
   "devDependencies": {
     "@antfu/eslint-config": "catalog:lint",
     "@electric-sql/pglite": "catalog:db",
     "@libsql/client": "catalog:db",
-    "@planetscale/database": "catalog:db",
     "@types/better-sqlite3": "catalog:",
     "@types/node": "catalog:",
     "@types/pg": "catalog:",

@@ -10,11 +10,13 @@ db-compat runs standardized tests against SQL databases to determine which featu
 
 ## Targets
 
-**SQLite:** better-sqlite3, libSQL, Bun SQLite, Node SQLite, sqlite3, Cloudflare D1
+**SQLite:** better-sqlite3, libSQL, Bun SQLite, Node SQLite, sqlite3, Cloudflare D1 (local Miniflare)
 
-**PostgreSQL:** PGlite, PostgreSQL (pg), Hyperdrive PostgreSQL
+**PostgreSQL:** PGlite, PostgreSQL (pg)
 
-**MySQL:** MySQL (mysql2), PlanetScale, Hyperdrive MySQL
+**MySQL:** MySQL (mysql2)
+
+PlanetScale and Hyperdrive require hosted services. Their columns have no measured results.
 
 ## Using the data
 
@@ -26,7 +28,7 @@ npm install @db-compat/data
 import { capabilities, compatData, targets } from '@db-compat/data'
 
 // Check if a target supports a capability
-const supportsJson = compatData.sql.json.JSON_EXTRACT.support['better-sqlite3'].supported
+const supportsJson = compatData.sql.json.JSON_EXTRACT.support['better-sqlite3']?.supported
 
 // Get all targets for a dialect
 const sqliteTargets = targets.filter(t => t.dialect === 'sqlite')

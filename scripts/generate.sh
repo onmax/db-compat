@@ -20,22 +20,13 @@ if [ -z "$FILTER" ] || [[ "d1" == *"$FILTER"* ]]; then
   pnpm run generate:d1
 fi
 
-# Run Hyperdrive tests via miniflare (needs docker databases)
-if [ -z "$FILTER" ] || [[ "hyperdrive" == *"$FILTER"* ]]; then
-  echo "Running Hyperdrive tests..."
-  POSTGRESQL_URL=postgres://postgres:postgres@localhost:5432/test \
-  MYSQL_URL=mysql://root:mysql@localhost:3306/test \
-  pnpm run generate:hyperdrive
-fi
-
 # Run main generation with all env vars
 echo "Running main generation..."
 POSTGRESQL_URL=postgres://postgres:postgres@localhost:5432/test \
 MYSQL_URL=mysql://root:mysql@localhost:3306/test \
 BUN_RESULTS_PATH=.bun-results.json \
 D1_RESULTS_PATH=.d1-results.json \
-HYPERDRIVE_RESULTS_PATH=.hyperdrive-results.json \
 pnpm run generate:node $FILTER
 
 # Cleanup
-rm -f .bun-results.json .d1-results.json .hyperdrive-results.json
+rm -f .bun-results.json .d1-results.json

@@ -14,9 +14,6 @@ export default defineConfig({
       { extends: true, test: { name: 'mysql2', include: ['tests/targets/mysql2.test.ts'] } },
       { extends: true, test: { name: 'bun-sqlite', include: ['tests/targets/bun-sqlite.test.ts'] } },
       { extends: true, test: { name: 'cloudflare-d1', include: ['tests/targets/cloudflare-d1.test.ts'] } },
-      { extends: true, test: { name: 'planetscale', include: ['tests/targets/planetscale.test.ts'] } },
-      { extends: true, test: { name: 'hyperdrive-postgresql', include: ['tests/targets/hyperdrive-postgresql.test.ts'] } },
-      { extends: true, test: { name: 'hyperdrive-mysql', include: ['tests/targets/hyperdrive-mysql.test.ts'] } },
     ],
   },
 })

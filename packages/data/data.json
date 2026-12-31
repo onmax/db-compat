@@ -56,18 +56,6 @@
         "version": "3.16.2",
         "dialect": "mysql",
         "generatedAt": "2026-02-01T11:01:38.414Z"
-      },
-      "hyperdrive-postgresql": {
-        "driver": "pg+hyperdrive",
-        "version": "pg 8.17.2 + hyperdrive",
-        "dialect": "postgresql",
-        "generatedAt": "2026-02-01T11:01:38.414Z"
-      },
-      "hyperdrive-mysql": {
-        "driver": "mysql2+hyperdrive",
-        "version": "mysql2 3.16.2 + hyperdrive",
-        "dialect": "mysql",
-        "generatedAt": "2026-02-01T11:01:38.414Z"
       }
     }
   },
@@ -104,13 +92,6 @@
           },
           "mysql2": {
             "supported": true
-          },
-          "hyperdrive-postgresql": {
-            "supported": true
-          },
-          "hyperdrive-mysql": {
-            "supported": false,
-            "error": "This command is not supported in the prepared statement protocol yet"
           }
         }
       },
@@ -145,13 +126,6 @@
           },
           "mysql2": {
             "supported": true
-          },
-          "hyperdrive-postgresql": {
-            "supported": true
-          },
-          "hyperdrive-mysql": {
-            "supported": false,
-            "error": "This command is not supported in the prepared statement protocol yet"
           }
         }
       },
@@ -186,13 +160,6 @@
           },
           "mysql2": {
             "supported": true
-          },
-          "hyperdrive-postgresql": {
-            "supported": true
-          },
-          "hyperdrive-mysql": {
-            "supported": false,
-            "error": "This command is not supported in the prepared statement protocol yet"
           }
         }
       },
@@ -227,13 +194,6 @@
           },
           "mysql2": {
             "supported": true
-          },
-          "hyperdrive-postgresql": {
-            "supported": true
-          },
-          "hyperdrive-mysql": {
-            "supported": false,
-            "error": "This command is not supported in the prepared statement protocol yet"
           }
         }
       },
@@ -271,12 +231,6 @@
           "mysql2": {
             "supported": false,
             "notes": "The first statement persisted after the second failed"
-          },
-          "hyperdrive-postgresql": {
-            "supported": true
-          },
-          "hyperdrive-mysql": {
-            "supported": true
           }
         }
       }
@@ -311,12 +265,6 @@
           },
           "mysql2": {
             "supported": true
-          },
-          "hyperdrive-postgresql": {
-            "supported": true
-          },
-          "hyperdrive-mysql": {
-            "supported": true
           }
         }
       },
@@ -348,12 +296,6 @@
             "supported": true
           },
           "mysql2": {
-            "supported": true
-          },
-          "hyperdrive-postgresql": {
-            "supported": true
-          },
-          "hyperdrive-mysql": {
             "supported": true
           }
         }
@@ -389,14 +331,6 @@
             "supported": false,
             "notes": "Array types only supported in PostgreSQL",
             "error": "You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '[])' at line 1"
-          },
-          "hyperdrive-postgresql": {
-            "supported": true
-          },
-          "hyperdrive-mysql": {
-            "supported": false,
-            "notes": "Array types only supported in PostgreSQL",
-            "error": "You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '[])' at line 1"
           }
         }
       },
@@ -428,12 +362,6 @@
             "supported": true
           },
           "mysql2": {
-            "supported": true
-          },
-          "hyperdrive-postgresql": {
-            "supported": true
-          },
-          "hyperdrive-mysql": {
             "supported": true
           }
         }
@@ -467,12 +395,6 @@
           },
           "mysql2": {
             "supported": true
-          },
-          "hyperdrive-postgresql": {
-            "supported": true
-          },
-          "hyperdrive-mysql": {
-            "supported": true
           }
         }
       },
@@ -504,14 +426,6 @@
             "supported": true
           },
           "mysql2": {
-            "supported": false,
-            "notes": "UUID type only native in PostgreSQL",
-            "error": "You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'UUID)' at line 1"
-          },
-          "hyperdrive-postgresql": {
-            "supported": true
-          },
-          "hyperdrive-mysql": {
             "supported": false,
             "notes": "UUID type only native in PostgreSQL",
             "error": "You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'UUID)' at line 1"
@@ -556,12 +470,6 @@
           "mysql2": {
             "supported": true,
             "notes": "Exact in SQL. The default driver read loses precision above 2^53."
-          },
-          "hyperdrive-postgresql": {
-            "supported": true
-          },
-          "hyperdrive-mysql": {
-            "supported": true
           }
         }
       },
@@ -593,12 +501,6 @@
             "supported": true
           },
           "mysql2": {
-            "supported": true
-          },
-          "hyperdrive-postgresql": {
-            "supported": true
-          },
-          "hyperdrive-mysql": {
             "supported": true
           }
         }
@@ -643,14 +545,6 @@
           "mysql2": {
             "supported": true,
             "notes": "json_extract function"
-          },
-          "hyperdrive-postgresql": {
-            "supported": true,
-            "notes": "PostgreSQL JSONB syntax"
-          },
-          "hyperdrive-mysql": {
-            "supported": true,
-            "notes": "json_extract function"
           }
         }
       },
@@ -692,14 +586,6 @@
           "mysql2": {
             "supported": true,
             "notes": "json_set function"
-          },
-          "hyperdrive-postgresql": {
-            "supported": true,
-            "notes": "PostgreSQL jsonb_set"
-          },
-          "hyperdrive-mysql": {
-            "supported": true,
-            "notes": "json_set function"
           }
         }
       },
@@ -739,14 +625,6 @@
             "notes": "PostgreSQL jsonb_build_array"
           },
           "mysql2": {
-            "supported": true,
-            "notes": "json_array function"
-          },
-          "hyperdrive-postgresql": {
-            "supported": true,
-            "notes": "PostgreSQL jsonb_build_array"
-          },
-          "hyperdrive-mysql": {
             "supported": true,
             "notes": "json_array function"
           }
@@ -795,14 +673,6 @@
             "supported": false,
             "notes": "PostgreSQL-specific feature",
             "error": "You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '::jsonb @> '{\"a\": 1}'::jsonb as val' at line 1"
-          },
-          "hyperdrive-postgresql": {
-            "supported": true
-          },
-          "hyperdrive-mysql": {
-            "supported": false,
-            "notes": "PostgreSQL-specific feature",
-            "error": "You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '::jsonb @> '{\"a\": 1}'::jsonb as val' at line 1"
           }
         }
       }
@@ -839,14 +709,6 @@
             "supported": false,
             "notes": "Not supported in MySQL",
             "error": "You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'RETURNING id, name' at line 1"
-          },
-          "hyperdrive-postgresql": {
-            "supported": true
-          },
-          "hyperdrive-mysql": {
-            "supported": false,
-            "notes": "Not supported in MySQL",
-            "error": "You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'RETURNING id, name' at line 1"
           }
         }
       },
@@ -878,13 +740,6 @@
             "supported": true
           },
           "mysql2": {
-            "supported": false,
-            "error": "You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'CONFLICT(id) DO UPDATE SET name = 'updated'' at line 1"
-          },
-          "hyperdrive-postgresql": {
-            "supported": true
-          },
-          "hyperdrive-mysql": {
             "supported": false,
             "error": "You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'CONFLICT(id) DO UPDATE SET name = 'updated'' at line 1"
           }
@@ -935,14 +790,6 @@
           },
           "mysql2": {
             "supported": true
-          },
-          "hyperdrive-postgresql": {
-            "supported": false,
-            "notes": "MySQL-specific syntax",
-            "error": "syntax error at or near \"DUPLICATE\""
-          },
-          "hyperdrive-mysql": {
-            "supported": true
           }
         }
       },
@@ -979,14 +826,6 @@
           },
           "mysql2": {
             "supported": true
-          },
-          "hyperdrive-postgresql": {
-            "supported": false,
-            "notes": "SQLite/MySQL syntax",
-            "error": "syntax error at or near \"REPLACE\""
-          },
-          "hyperdrive-mysql": {
-            "supported": true
           }
         }
       },
@@ -1018,12 +857,6 @@
             "supported": true
           },
           "mysql2": {
-            "supported": true
-          },
-          "hyperdrive-postgresql": {
-            "supported": true
-          },
-          "hyperdrive-mysql": {
             "supported": true
           }
         }
@@ -1057,12 +890,6 @@
           },
           "mysql2": {
             "supported": true
-          },
-          "hyperdrive-postgresql": {
-            "supported": true
-          },
-          "hyperdrive-mysql": {
-            "supported": true
           }
         }
       },
@@ -1094,12 +921,6 @@
             "supported": true
           },
           "mysql2": {
-            "supported": true
-          },
-          "hyperdrive-postgresql": {
-            "supported": true
-          },
-          "hyperdrive-mysql": {
             "supported": true
           }
         }
@@ -1133,12 +954,6 @@
           },
           "mysql2": {
             "supported": true
-          },
-          "hyperdrive-postgresql": {
-            "supported": true
-          },
-          "hyperdrive-mysql": {
-            "supported": true
           }
         }
       },
@@ -1170,12 +985,6 @@
             "supported": true
           },
           "mysql2": {
-            "supported": true
-          },
-          "hyperdrive-postgresql": {
-            "supported": true
-          },
-          "hyperdrive-mysql": {
             "supported": true
           }
         }
@@ -1220,14 +1029,6 @@
           "mysql2": {
             "supported": false,
             "error": "FTS5: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'VIRTUAL TABLE _test_fts USING fts5(content)' at line 1; tsvector: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '@@ to_tsquery('hello')' at line 1; FULLTEXT: Can't find FULLTEXT index matching the column list"
-          },
-          "hyperdrive-postgresql": {
-            "supported": true,
-            "notes": "PostgreSQL tsvector"
-          },
-          "hyperdrive-mysql": {
-            "supported": false,
-            "error": "FTS5: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'VIRTUAL TABLE _test_fts USING fts5(content)' at line 1; tsvector: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '@@ to_tsquery('hello')' at line 1; FULLTEXT: Can't find FULLTEXT index matching the column list"
           }
         }
       },
@@ -1269,14 +1070,6 @@
           "mysql2": {
             "supported": false,
             "error": "bm25: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'VIRTUAL TABLE _test_fts_rank USING fts5(content)' at line 1; ts_rank: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'rank FROM _test_fts_rank WHERE to_tsvector('english', content) @@ to_tsquery('he' at line 1"
-          },
-          "hyperdrive-postgresql": {
-            "supported": true,
-            "notes": "PostgreSQL ts_rank"
-          },
-          "hyperdrive-mysql": {
-            "supported": false,
-            "error": "bm25: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'VIRTUAL TABLE _test_fts_rank USING fts5(content)' at line 1; ts_rank: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'rank FROM _test_fts_rank WHERE to_tsvector('english', content) @@ to_tsquery('he' at line 1"
           }
         }
       }
@@ -1311,13 +1104,6 @@
           },
           "mysql2": {
             "supported": true
-          },
-          "hyperdrive-postgresql": {
-            "supported": true
-          },
-          "hyperdrive-mysql": {
-            "supported": false,
-            "notes": "Foreign keys not enforced"
           }
         }
       },
@@ -1350,12 +1136,6 @@
           },
           "mysql2": {
             "supported": true
-          },
-          "hyperdrive-postgresql": {
-            "supported": true
-          },
-          "hyperdrive-mysql": {
-            "supported": true
           }
         }
       },
@@ -1387,12 +1167,6 @@
             "supported": true
           },
           "mysql2": {
-            "supported": true
-          },
-          "hyperdrive-postgresql": {
-            "supported": true
-          },
-          "hyperdrive-mysql": {
             "supported": true
           }
         }
@@ -1428,13 +1202,6 @@
           },
           "mysql2": {
             "supported": true
-          },
-          "hyperdrive-postgresql": {
-            "supported": false,
-            "error": "syntax error at or near \",\""
-          },
-          "hyperdrive-mysql": {
-            "supported": true
           }
         }
       },
@@ -1466,12 +1233,6 @@
             "supported": true
           },
           "mysql2": {
-            "supported": true
-          },
-          "hyperdrive-postgresql": {
-            "supported": true
-          },
-          "hyperdrive-mysql": {
             "supported": true
           }
         }

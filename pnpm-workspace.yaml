@@ -22,7 +22,6 @@ catalogs:
   db:
     '@electric-sql/pglite': ^0.2.0
     '@libsql/client': ^0.14.0
-    '@planetscale/database': ^1.19.0
     better-sqlite3: ^11.0.0
     mysql2: ^3.11.0
     pg: ^8.13.0

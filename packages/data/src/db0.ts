@@ -19,31 +19,34 @@ const targetMapping: Record<string, TargetId> = {
   'cloudflare-hyperdrive-mysql': 'hyperdrive-mysql',
 }
 
-export function getDb0Capabilities(data: CompatibilityDataV2, targetId: string): Db0Capabilities {
+export function getDb0Capabilities(data: CompatibilityDataV2, targetId: string): Db0Capabilities | undefined {
   const id = (targetMapping[targetId] || targetId) as TargetId
   const target = data.__meta.targets[id]
+  if (!target)
+    return undefined
+
   const types = data.sql.types
   const tx = data.sql.transactions
 
   return {
-    supportsJSON: types.type_json.support[id].supported,
+    supportsJSON: types.type_json.support[id]?.supported ?? false,
     supportsBooleans: target.dialect !== 'sqlite',
-    supportsArrays: types.type_array.support[id].supported,
-    supportsDates: types.type_date.support[id].supported,
-    supportsUUIDs: types.type_uuid.support[id].supported,
-    supportsTransactions: tx.BEGIN.support[id].supported,
-    supportsBatch: tx.batch_atomicity.support[id].supported,
+    supportsArrays: types.type_array.support[id]?.supported ?? false,
+    supportsDates: types.type_date.support[id]?.supported ?? false,
+    supportsUUIDs: types.type_uuid.support[id]?.supported ?? false,
+    supportsTransactions: tx.BEGIN.support[id]?.supported ?? false,
+    supportsBatch: tx.batch_atomicity.support[id]?.supported ?? false,
   }
 }
 
 // Pre-computed capabilities for all targets
-export const db0Capabilities: Record<string, Db0Capabilities> = Object.fromEntries(
+export const db0Capabilities: Partial<Record<TargetId, Db0Capabilities>> = Object.fromEntries(
   Object.keys(compatData.__meta.targets).map(id => [id, getDb0Capabilities(compatData, id)]),
 )
 
 // By dialect (for db0's dialectCapabilities)
 export const db0DialectCapabilities: Record<Dialect, Db0Capabilities> = {
-  sqlite: getDb0Capabilities(compatData, 'better-sqlite3'),
-  postgresql: getDb0Capabilities(compatData, 'postgresql'),
-  mysql: getDb0Capabilities(compatData, 'mysql2'),
+  sqlite: getDb0Capabilities(compatData, 'better-sqlite3')!,
+  postgresql: getDb0Capabilities(compatData, 'postgresql')!,
+  mysql: getDb0Capabilities(compatData, 'mysql2')!,
 }
