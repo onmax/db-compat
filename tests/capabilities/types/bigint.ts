@@ -1,4 +1,5 @@
 import type { CapabilityTest } from '../../types'
+import { testNativeColumn } from './test-native-column'
 
 const maxBigInt = '9223372036854775807'
 
@@ -7,6 +8,16 @@ export const capability: CapabilityTest = {
   category: 'types',
   description: 'BIGINT type',
   async test(driver) {
+    const native = await testNativeColumn(driver, {
+      declaration: 'BIGINT',
+      nativeType: 'bigint',
+      value: maxBigInt,
+      matches: `val = ${maxBigInt}`,
+      sqliteNote: 'The declaration accepts arbitrary text. SQLite can store 64-bit integers without enforcing the BIGINT domain.',
+    })
+    if (!native.supported)
+      return native
+
     await driver.exec('CREATE TABLE _test_bigint (val BIGINT)')
     try {
       await driver.exec(`INSERT INTO _test_bigint (val) VALUES (${maxBigInt})`)

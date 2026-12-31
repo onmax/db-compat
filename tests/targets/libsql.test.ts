@@ -6,6 +6,6 @@ testTarget({
   createDriver: createLibsqlDriver,
   expected: {
     batch_atomicity: true,
-    type_bigint: true,
+    type_bigint: false,
   },
 })

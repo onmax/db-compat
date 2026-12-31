@@ -6,7 +6,19 @@ import { testTarget } from '../target-suite'
 testTarget({
   name: 'better-sqlite3',
   createDriver: createBetterSqlite3Driver,
-  expected: { prepared_statements: true, RETURNING: true, FTS_ranking: true },
+  expected: {
+    prepared_statements: true,
+    RETURNING: true,
+    FTS_ranking: true,
+    type_array: false,
+    type_bigint: false,
+    type_boolean: false,
+    type_date: false,
+    type_decimal: false,
+    type_json: false,
+    type_timestamp: false,
+    type_uuid: false,
+  },
 })
 
 it('reports unsupported when FTS ranking returns no matching rows', async () => {
