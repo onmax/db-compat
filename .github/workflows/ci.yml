@@ -33,7 +33,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        target: [better-sqlite3, libsql, pglite, sqlite3, node-sqlite]
+        target: [unit, better-sqlite3, libsql, pglite, sqlite3, node-sqlite]
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
