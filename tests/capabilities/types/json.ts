@@ -1,4 +1,5 @@
 import type { CapabilityTest } from '../../types'
+import { testColumn } from './test-column'
 
 export const capability: CapabilityTest = {
   id: 'type_json',
@@ -6,22 +7,15 @@ export const capability: CapabilityTest = {
   description: 'JSON/JSONB column type',
   async test(driver) {
     try {
-      try {
-        await driver.exec('CREATE TABLE IF NOT EXISTS _test_json (val JSONB)')
-      }
-      catch {
-        await driver.exec('CREATE TABLE IF NOT EXISTS _test_json (val JSON)')
-      }
-      await driver.exec(`INSERT INTO _test_json (val) VALUES ('{"key": "value"}')`)
-      const result = await driver.query('SELECT * FROM _test_json')
-      await driver.exec('DROP TABLE _test_json')
-      return { supported: result.rows.length >= 1 }
+      const read = {
+        postgresql: 'val->>\'key\'',
+        sqlite: 'json_extract(val, \'$.key\')',
+        mysql: 'json_unquote(json_extract(val, \'$.key\'))',
+      }[driver.dialect]
+      const type = driver.dialect === 'postgresql' ? 'JSONB' : 'JSON'
+      return { supported: await testColumn(driver, type, `'{"key":"value"}'`, read, 'value') }
     }
     catch (error) {
-      try {
-        await driver.exec('DROP TABLE _test_json')
-      }
-      catch {}
       return { supported: false, error: (error as Error).message }
     }
   },

@@ -11,9 +11,6 @@
     "lint:fix": "eslint . --fix",
     "typecheck": "tsc --noEmit",
     "generate": "bash scripts/generate.sh",
-    "generate:node": "tsx scripts/generate.ts",
-    "generate:d1": "tsx scripts/generate-d1.ts",
-    "generate:hyperdrive": "tsx scripts/generate-hyperdrive.ts",
     "generate:types": "tsx scripts/generate-types.ts"
   },
   "devDependencies": {

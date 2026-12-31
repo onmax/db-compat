@@ -11,9 +11,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
-        with: {node-version: 22, cache: pnpm, registry-url: https://registry.npmjs.org}
-      - run: pnpm install
-      - run: pnpm generate
+        with: {node-version: 22.22.2, cache: pnpm, registry-url: https://registry.npmjs.org}
+      - uses: oven-sh/setup-bun@v2
+        with: {bun-version: 1.3.13}
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm generate --check
       - run: pnpm build
       - run: pnpm --filter db-compat-data publish --access public --no-git-checks --provenance
         env:

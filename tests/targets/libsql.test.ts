@@ -4,4 +4,8 @@ import { testTarget } from '../target-suite'
 testTarget({
   name: 'libsql',
   createDriver: createLibsqlDriver,
+  expected: {
+    batch_atomicity: true,
+    type_bigint: true,
+  },
 })

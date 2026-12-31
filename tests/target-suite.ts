@@ -9,9 +9,10 @@ interface TargetSuite {
   name: string
   createDriver: () => TestDriver | Promise<TestDriver>
   skipReason?: string
+  expected?: Partial<Record<CapabilityId, boolean>>
 }
 
-export function testTarget({ name, createDriver, skipReason }: TargetSuite): void {
+export function testTarget({ name, createDriver, skipReason, expected = {} }: TargetSuite): void {
   describe.skipIf(skipReason !== undefined)(skipReason ? `${name} (${skipReason})` : name, () => {
     let driver: TestDriver
     let results: TestResults
@@ -46,6 +47,12 @@ export function testTarget({ name, createDriver, skipReason }: TargetSuite): voi
     ] satisfies CapabilityId[])('reports support for %s', (id) => {
       expect(results[id], id).toMatchObject({ supported: true })
     })
+
+    for (const [id, supported] of Object.entries(expected)) {
+      it(`reports ${id} as ${supported ? 'supported' : 'unsupported'}`, () => {
+        expect(results[id]).toMatchObject({ supported })
+      })
+    }
 
     it('reports incompatible upsert syntax as unsupported with an error', () => {
       const id = driver.dialect === 'mysql' ? 'UPSERT_on_conflict' : 'UPSERT_on_duplicate'

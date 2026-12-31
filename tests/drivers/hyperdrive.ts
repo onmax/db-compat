@@ -36,15 +36,3 @@ export async function createHyperdriveMysqlDriver(binding: HyperdriveBinding): P
     async close() { await pool.end() },
   }
 }
-
-export function mockHyperdrive(connectionString: string): HyperdriveBinding {
-  const url = new URL(connectionString)
-  return {
-    connectionString,
-    host: url.hostname,
-    port: Number(url.port) || (url.protocol === 'mysql:' ? 3306 : 5432),
-    user: decodeURIComponent(url.username),
-    password: decodeURIComponent(url.password),
-    database: url.pathname.slice(1),
-  }
-}

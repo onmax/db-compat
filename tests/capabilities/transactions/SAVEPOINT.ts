@@ -1,5 +1,4 @@
 import type { CapabilityTest } from '../../types'
-import { normalizeD1Error } from '../../types'
 
 export const capability: CapabilityTest = {
   id: 'SAVEPOINT',
@@ -27,7 +26,7 @@ export const capability: CapabilityTest = {
         await driver.exec('DROP TABLE _test_savepoint')
       }
       catch {}
-      return { supported: false, ...normalizeD1Error(error as Error) }
+      return { supported: false, error: (error as Error).message }
     }
   },
 }

@@ -22,22 +22,24 @@ const targetMapping: Record<string, TargetId> = {
 export function getDb0Capabilities(data: CompatibilityDataV2, targetId: string): Db0Capabilities {
   const id = (targetMapping[targetId] || targetId) as TargetId
   const target = data.__meta.targets[id]
+  if (!target)
+    throw new RangeError(`No test data for ${targetId}`)
   const types = data.sql.types
   const tx = data.sql.transactions
 
   return {
-    supportsJSON: types.type_json.support[id].supported,
-    supportsBooleans: target.dialect !== 'sqlite',
-    supportsArrays: types.type_array.support[id].supported,
-    supportsDates: types.type_date.support[id].supported,
-    supportsUUIDs: types.type_uuid.support[id].supported,
-    supportsTransactions: tx.BEGIN.support[id].supported,
-    supportsBatch: tx.batch_atomicity.support[id].supported,
+    supportsJSON: types.type_json.support[id]!.supported,
+    supportsBooleans: types.type_boolean.support[id]!.supported,
+    supportsArrays: types.type_array.support[id]!.supported,
+    supportsDates: types.type_date.support[id]!.supported,
+    supportsUUIDs: types.type_uuid.support[id]!.supported,
+    supportsTransactions: tx.BEGIN.support[id]!.supported,
+    supportsBatch: tx.batch_atomicity.support[id]!.supported,
   }
 }
 
 // Pre-computed capabilities for all targets
-export const db0Capabilities: Record<string, Db0Capabilities> = Object.fromEntries(
+export const db0Capabilities: Partial<Record<string, Db0Capabilities>> = Object.fromEntries(
   Object.keys(compatData.__meta.targets).map(id => [id, getDb0Capabilities(compatData, id)]),
 )
 

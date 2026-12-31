@@ -19,18 +19,20 @@ db-compat runs standardized tests against SQL databases to determine which featu
 ## Using the data
 
 ```bash
-npm install @db-compat/data
+npm install db-compat-data
 ```
 
 ```ts
-import { capabilities, compatData, targets } from '@db-compat/data'
+import { capabilities, compatData, targets } from 'db-compat-data'
 
 // Check if a target supports a capability
-const supportsJson = compatData.sql.json.JSON_EXTRACT.support['better-sqlite3'].supported
+const supportsJson = compatData.sql.json.JSON_EXTRACT.support['better-sqlite3']?.supported
 
 // Get all targets for a dialect
 const sqliteTargets = targets.filter(t => t.dialect === 'sqlite')
 ```
+
+An absent cell means the target has no test result. The D1 results apply to the local Miniflare binding. PlanetScale, Hyperdrive and remote D1 require live accounts to test.
 
 ## Contributing
 

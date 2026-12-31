@@ -1,7 +1,7 @@
 export { createBetterSqlite3Driver } from './better-sqlite3'
 export { createBunSqliteDriver } from './bun-sqlite'
 export { createD1Driver } from './cloudflare-d1'
-export { createHyperdriveMysqlDriver, createHyperdrivePgDriver, mockHyperdrive } from './hyperdrive'
+export { createHyperdriveMysqlDriver, createHyperdrivePgDriver } from './hyperdrive'
 export { createLibsqlDriver } from './libsql'
 export { createMysql2Driver } from './mysql2'
 export { createNodeSqliteDriver } from './node-sqlite'

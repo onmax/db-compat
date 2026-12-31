@@ -1,73 +1,60 @@
 {
   "__meta": {
-    "version": "0.1.0",
-    "generatedAt": "2026-04-27T12:36:24.670Z",
+    "version": "0.2.0",
     "targets": {
       "better-sqlite3": {
         "driver": "better-sqlite3",
         "version": "11.10.0",
         "dialect": "sqlite",
-        "generatedAt": "2026-02-01T11:01:38.414Z"
+        "engineVersion": "3.49.2"
       },
       "libsql": {
         "driver": "@libsql/client",
         "version": "0.14.0",
         "dialect": "sqlite",
-        "generatedAt": "2026-02-01T11:01:38.414Z"
-      },
-      "pglite": {
-        "driver": "@electric-sql/pglite",
-        "version": "0.2.17",
-        "dialect": "postgresql",
-        "generatedAt": "2026-02-01T11:01:38.414Z"
-      },
-      "sqlite3": {
-        "driver": "sqlite3",
-        "version": "5.1.7",
-        "dialect": "sqlite",
-        "generatedAt": "2026-02-01T11:01:38.414Z"
-      },
-      "node-sqlite": {
-        "driver": "node:sqlite",
-        "version": "22.22.2",
-        "dialect": "sqlite",
-        "generatedAt": "2026-04-27T12:36:24.670Z"
-      },
-      "cloudflare-d1": {
-        "driver": "D1",
-        "version": "4.20260128.0",
-        "dialect": "sqlite",
-        "generatedAt": "2026-02-01T11:01:38.414Z"
+        "engineVersion": "3.45.1"
       },
       "bun-sqlite": {
         "driver": "bun:sqlite",
         "version": "1.3.13",
         "dialect": "sqlite",
-        "generatedAt": "2026-04-27T12:36:24.670Z"
+        "engineVersion": "3.51.2"
+      },
+      "node-sqlite": {
+        "driver": "node:sqlite",
+        "version": "22.22.2",
+        "dialect": "sqlite",
+        "engineVersion": "3.51.2"
+      },
+      "sqlite3": {
+        "driver": "sqlite3",
+        "version": "5.1.7",
+        "dialect": "sqlite",
+        "engineVersion": "3.44.2"
+      },
+      "cloudflare-d1": {
+        "driver": "D1",
+        "version": "4.20260128.0",
+        "dialect": "sqlite",
+        "engineVersion": "1.20260128.0"
+      },
+      "pglite": {
+        "driver": "@electric-sql/pglite",
+        "version": "0.2.17",
+        "dialect": "postgresql",
+        "engineVersion": "PostgreSQL 16.4 on x86_64-pc-linux-gnu, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.74 (1092ec30a3fb1d46b1782ff1b4db5094d3d06ae5), 32-bit"
       },
       "postgresql": {
         "driver": "pg",
         "version": "8.17.2",
         "dialect": "postgresql",
-        "generatedAt": "2026-02-01T11:01:38.414Z"
+        "engineVersion": "PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit"
       },
       "mysql2": {
         "driver": "mysql2",
         "version": "3.16.2",
         "dialect": "mysql",
-        "generatedAt": "2026-02-01T11:01:38.414Z"
-      },
-      "hyperdrive-postgresql": {
-        "driver": "pg+hyperdrive",
-        "version": "pg 8.17.2 + hyperdrive",
-        "dialect": "postgresql",
-        "generatedAt": "2026-02-01T11:01:38.414Z"
-      },
-      "hyperdrive-mysql": {
-        "driver": "mysql2+hyperdrive",
-        "version": "mysql2 3.16.2 + hyperdrive",
-        "dialect": "mysql",
-        "generatedAt": "2026-02-01T11:01:38.414Z"
+        "engineVersion": "8.4.13"
       }
     }
   },
@@ -82,36 +69,27 @@
           "libsql": {
             "supported": true
           },
-          "pglite": {
-            "supported": true
-          },
-          "sqlite3": {
+          "bun-sqlite": {
             "supported": true
           },
           "node-sqlite": {
             "supported": true
           },
+          "sqlite3": {
+            "supported": true
+          },
           "cloudflare-d1": {
             "supported": false,
-            "notes": "Use batch() for atomic operations",
-            "error": "D1 does not support transactions"
+            "error": "D1_ERROR: To execute a transaction, please use the state.storage.transaction() or state.storage.transactionSync() APIs instead of the SQL BEGIN TRANSACTION or SAVEPOINT statements. The JavaScript API is safer because it will automatically roll back on exceptions, and because it interacts correctly with Durable Objects' automatic atomic write coalescing."
           },
-          "bun-sqlite": {
+          "pglite": {
             "supported": true
           },
           "postgresql": {
             "supported": true
           },
           "mysql2": {
-            "supported": false,
-            "error": "This command is not supported in the prepared statement protocol yet"
-          },
-          "hyperdrive-postgresql": {
             "supported": true
-          },
-          "hyperdrive-mysql": {
-            "supported": false,
-            "error": "This command is not supported in the prepared statement protocol yet"
           }
         }
       },
@@ -124,36 +102,27 @@
           "libsql": {
             "supported": true
           },
-          "pglite": {
-            "supported": true
-          },
-          "sqlite3": {
+          "bun-sqlite": {
             "supported": true
           },
           "node-sqlite": {
             "supported": true
           },
+          "sqlite3": {
+            "supported": true
+          },
           "cloudflare-d1": {
             "supported": false,
-            "notes": "Use batch() for atomic operations",
-            "error": "D1 does not support transactions"
+            "error": "D1_ERROR: To execute a transaction, please use the state.storage.transaction() or state.storage.transactionSync() APIs instead of the SQL BEGIN TRANSACTION or SAVEPOINT statements. The JavaScript API is safer because it will automatically roll back on exceptions, and because it interacts correctly with Durable Objects' automatic atomic write coalescing."
           },
-          "bun-sqlite": {
+          "pglite": {
             "supported": true
           },
           "postgresql": {
             "supported": true
           },
           "mysql2": {
-            "supported": false,
-            "error": "This command is not supported in the prepared statement protocol yet"
-          },
-          "hyperdrive-postgresql": {
             "supported": true
-          },
-          "hyperdrive-mysql": {
-            "supported": false,
-            "error": "This command is not supported in the prepared statement protocol yet"
           }
         }
       },
@@ -166,36 +135,27 @@
           "libsql": {
             "supported": true
           },
-          "pglite": {
-            "supported": true
-          },
-          "sqlite3": {
+          "bun-sqlite": {
             "supported": true
           },
           "node-sqlite": {
             "supported": true
           },
+          "sqlite3": {
+            "supported": true
+          },
           "cloudflare-d1": {
             "supported": false,
-            "notes": "Use batch() for atomic operations",
-            "error": "D1 does not support transactions"
+            "error": "D1_ERROR: To execute a transaction, please use the state.storage.transaction() or state.storage.transactionSync() APIs instead of the SQL BEGIN TRANSACTION or SAVEPOINT statements. The JavaScript API is safer because it will automatically roll back on exceptions, and because it interacts correctly with Durable Objects' automatic atomic write coalescing."
           },
-          "bun-sqlite": {
+          "pglite": {
             "supported": true
           },
           "postgresql": {
             "supported": true
           },
           "mysql2": {
-            "supported": false,
-            "error": "This command is not supported in the prepared statement protocol yet"
-          },
-          "hyperdrive-postgresql": {
             "supported": true
-          },
-          "hyperdrive-mysql": {
-            "supported": false,
-            "error": "This command is not supported in the prepared statement protocol yet"
           }
         }
       },
@@ -208,36 +168,27 @@
           "libsql": {
             "supported": true
           },
-          "pglite": {
-            "supported": true
-          },
-          "sqlite3": {
+          "bun-sqlite": {
             "supported": true
           },
           "node-sqlite": {
             "supported": true
           },
+          "sqlite3": {
+            "supported": true
+          },
           "cloudflare-d1": {
             "supported": false,
-            "notes": "Use batch() for atomic operations",
-            "error": "D1 does not support transactions"
+            "error": "D1_ERROR: To execute a transaction, please use the state.storage.transaction() or state.storage.transactionSync() APIs instead of the SQL BEGIN TRANSACTION or SAVEPOINT statements. The JavaScript API is safer because it will automatically roll back on exceptions, and because it interacts correctly with Durable Objects' automatic atomic write coalescing."
           },
-          "bun-sqlite": {
+          "pglite": {
             "supported": true
           },
           "postgresql": {
             "supported": true
           },
           "mysql2": {
-            "supported": false,
-            "error": "This command is not supported in the prepared statement protocol yet"
-          },
-          "hyperdrive-postgresql": {
             "supported": true
-          },
-          "hyperdrive-mysql": {
-            "supported": false,
-            "error": "This command is not supported in the prepared statement protocol yet"
           }
         }
       },
@@ -245,42 +196,32 @@
         "description": "Atomic batch execution",
         "support": {
           "better-sqlite3": {
-            "supported": false,
-            "notes": "Batch not atomic - partial execution"
+            "supported": false
           },
           "libsql": {
-            "supported": false,
-            "notes": "Batch not atomic - partial execution"
-          },
-          "pglite": {
             "supported": true
           },
-          "sqlite3": {
-            "supported": false,
-            "notes": "Batch not atomic - partial execution"
+          "bun-sqlite": {
+            "supported": false
           },
           "node-sqlite": {
-            "supported": false,
-            "notes": "Batch not atomic - partial execution"
+            "supported": false
+          },
+          "sqlite3": {
+            "supported": false
           },
           "cloudflare-d1": {
             "supported": true
           },
-          "bun-sqlite": {
-            "supported": false,
-            "notes": "Batch not atomic - partial execution"
+          "pglite": {
+            "supported": true
           },
           "postgresql": {
             "supported": true
           },
           "mysql2": {
-            "supported": true
-          },
-          "hyperdrive-postgresql": {
-            "supported": true
-          },
-          "hyperdrive-mysql": {
-            "supported": true
+            "supported": false,
+            "error": "You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'INSERT INTO _test_batch (id) VALUES (2)' at line 1"
           }
         }
       }
@@ -290,36 +231,30 @@
         "description": "Boolean type support",
         "support": {
           "better-sqlite3": {
-            "supported": true
+            "supported": false
           },
           "libsql": {
-            "supported": true
-          },
-          "pglite": {
-            "supported": true
-          },
-          "sqlite3": {
-            "supported": true
-          },
-          "node-sqlite": {
-            "supported": true
-          },
-          "cloudflare-d1": {
-            "supported": true
+            "supported": false
           },
           "bun-sqlite": {
+            "supported": false
+          },
+          "node-sqlite": {
+            "supported": false
+          },
+          "sqlite3": {
+            "supported": false
+          },
+          "cloudflare-d1": {
+            "supported": false
+          },
+          "pglite": {
             "supported": true
           },
           "postgresql": {
             "supported": true
           },
           "mysql2": {
-            "supported": true
-          },
-          "hyperdrive-postgresql": {
-            "supported": true
-          },
-          "hyperdrive-mysql": {
             "supported": true
           }
         }
@@ -328,36 +263,30 @@
         "description": "JSON/JSONB column type",
         "support": {
           "better-sqlite3": {
-            "supported": true
+            "supported": false
           },
           "libsql": {
-            "supported": true
-          },
-          "pglite": {
-            "supported": true
-          },
-          "sqlite3": {
-            "supported": true
-          },
-          "node-sqlite": {
-            "supported": true
-          },
-          "cloudflare-d1": {
-            "supported": true
+            "supported": false
           },
           "bun-sqlite": {
+            "supported": false
+          },
+          "node-sqlite": {
+            "supported": false
+          },
+          "sqlite3": {
+            "supported": false
+          },
+          "cloudflare-d1": {
+            "supported": false
+          },
+          "pglite": {
             "supported": true
           },
           "postgresql": {
             "supported": true
           },
           "mysql2": {
-            "supported": true
-          },
-          "hyperdrive-postgresql": {
-            "supported": true
-          },
-          "hyperdrive-mysql": {
             "supported": true
           }
         }
@@ -366,24 +295,24 @@
         "description": "Array column type",
         "support": {
           "better-sqlite3": {
-            "supported": true
+            "supported": false
           },
           "libsql": {
-            "supported": true
-          },
-          "pglite": {
-            "supported": true
-          },
-          "sqlite3": {
-            "supported": true
-          },
-          "node-sqlite": {
-            "supported": true
-          },
-          "cloudflare-d1": {
-            "supported": true
+            "supported": false
           },
           "bun-sqlite": {
+            "supported": false
+          },
+          "node-sqlite": {
+            "supported": false
+          },
+          "sqlite3": {
+            "supported": false
+          },
+          "cloudflare-d1": {
+            "supported": false
+          },
+          "pglite": {
             "supported": true
           },
           "postgresql": {
@@ -391,15 +320,6 @@
           },
           "mysql2": {
             "supported": false,
-            "notes": "Array types only supported in PostgreSQL",
-            "error": "You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '[])' at line 1"
-          },
-          "hyperdrive-postgresql": {
-            "supported": true
-          },
-          "hyperdrive-mysql": {
-            "supported": false,
-            "notes": "Array types only supported in PostgreSQL",
             "error": "You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '[])' at line 1"
           }
         }
@@ -408,36 +328,30 @@
         "description": "DATE type",
         "support": {
           "better-sqlite3": {
-            "supported": true
+            "supported": false
           },
           "libsql": {
-            "supported": true
-          },
-          "pglite": {
-            "supported": true
-          },
-          "sqlite3": {
-            "supported": true
-          },
-          "node-sqlite": {
-            "supported": true
-          },
-          "cloudflare-d1": {
-            "supported": true
+            "supported": false
           },
           "bun-sqlite": {
+            "supported": false
+          },
+          "node-sqlite": {
+            "supported": false
+          },
+          "sqlite3": {
+            "supported": false
+          },
+          "cloudflare-d1": {
+            "supported": false
+          },
+          "pglite": {
             "supported": true
           },
           "postgresql": {
             "supported": true
           },
           "mysql2": {
-            "supported": true
-          },
-          "hyperdrive-postgresql": {
-            "supported": true
-          },
-          "hyperdrive-mysql": {
             "supported": true
           }
         }
@@ -446,36 +360,30 @@
         "description": "TIMESTAMP type",
         "support": {
           "better-sqlite3": {
-            "supported": true
+            "supported": false
           },
           "libsql": {
-            "supported": true
-          },
-          "pglite": {
-            "supported": true
-          },
-          "sqlite3": {
-            "supported": true
-          },
-          "node-sqlite": {
-            "supported": true
-          },
-          "cloudflare-d1": {
-            "supported": true
+            "supported": false
           },
           "bun-sqlite": {
+            "supported": false
+          },
+          "node-sqlite": {
+            "supported": false
+          },
+          "sqlite3": {
+            "supported": false
+          },
+          "cloudflare-d1": {
+            "supported": false
+          },
+          "pglite": {
             "supported": true
           },
           "postgresql": {
             "supported": true
           },
           "mysql2": {
-            "supported": true
-          },
-          "hyperdrive-postgresql": {
-            "supported": true
-          },
-          "hyperdrive-mysql": {
             "supported": true
           }
         }
@@ -484,24 +392,24 @@
         "description": "UUID type",
         "support": {
           "better-sqlite3": {
-            "supported": true
+            "supported": false
           },
           "libsql": {
-            "supported": true
-          },
-          "pglite": {
-            "supported": true
-          },
-          "sqlite3": {
-            "supported": true
-          },
-          "node-sqlite": {
-            "supported": true
-          },
-          "cloudflare-d1": {
-            "supported": true
+            "supported": false
           },
           "bun-sqlite": {
+            "supported": false
+          },
+          "node-sqlite": {
+            "supported": false
+          },
+          "sqlite3": {
+            "supported": false
+          },
+          "cloudflare-d1": {
+            "supported": false
+          },
+          "pglite": {
             "supported": true
           },
           "postgresql": {
@@ -509,15 +417,6 @@
           },
           "mysql2": {
             "supported": false,
-            "notes": "UUID type only native in PostgreSQL",
-            "error": "You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'UUID)' at line 1"
-          },
-          "hyperdrive-postgresql": {
-            "supported": true
-          },
-          "hyperdrive-mysql": {
-            "supported": false,
-            "notes": "UUID type only native in PostgreSQL",
             "error": "You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'UUID)' at line 1"
           }
         }
@@ -529,35 +428,27 @@
             "supported": true
           },
           "libsql": {
-            "supported": false,
-            "error": "Received integer which cannot be safely represented as a JavaScript number"
+            "supported": true
           },
-          "pglite": {
+          "bun-sqlite": {
+            "supported": true
+          },
+          "node-sqlite": {
             "supported": true
           },
           "sqlite3": {
             "supported": true
           },
-          "node-sqlite": {
-            "supported": false,
-            "error": "Value is too large to be represented as a JavaScript number: 9223372036854775807"
-          },
           "cloudflare-d1": {
             "supported": true
           },
-          "bun-sqlite": {
+          "pglite": {
             "supported": true
           },
           "postgresql": {
             "supported": true
           },
           "mysql2": {
-            "supported": true
-          },
-          "hyperdrive-postgresql": {
-            "supported": true
-          },
-          "hyperdrive-mysql": {
             "supported": true
           }
         }
@@ -566,36 +457,30 @@
         "description": "DECIMAL/NUMERIC type",
         "support": {
           "better-sqlite3": {
-            "supported": true
+            "supported": false
           },
           "libsql": {
-            "supported": true
-          },
-          "pglite": {
-            "supported": true
-          },
-          "sqlite3": {
-            "supported": true
-          },
-          "node-sqlite": {
-            "supported": true
-          },
-          "cloudflare-d1": {
-            "supported": true
+            "supported": false
           },
           "bun-sqlite": {
+            "supported": false
+          },
+          "node-sqlite": {
+            "supported": false
+          },
+          "sqlite3": {
+            "supported": false
+          },
+          "cloudflare-d1": {
+            "supported": false
+          },
+          "pglite": {
             "supported": true
           },
           "postgresql": {
             "supported": true
           },
           "mysql2": {
-            "supported": true
-          },
-          "hyperdrive-postgresql": {
-            "supported": true
-          },
-          "hyperdrive-mysql": {
             "supported": true
           }
         }
@@ -613,11 +498,7 @@
             "supported": true,
             "notes": "json_extract function"
           },
-          "pglite": {
-            "supported": true,
-            "notes": "PostgreSQL JSONB syntax"
-          },
-          "sqlite3": {
+          "bun-sqlite": {
             "supported": true,
             "notes": "json_extract function"
           },
@@ -625,27 +506,23 @@
             "supported": true,
             "notes": "json_extract function"
           },
+          "sqlite3": {
+            "supported": true,
+            "notes": "json_extract function"
+          },
           "cloudflare-d1": {
             "supported": true,
             "notes": "json_extract function"
           },
-          "bun-sqlite": {
+          "pglite": {
             "supported": true,
-            "notes": "json_extract function"
+            "notes": "PostgreSQL JSONB syntax"
           },
           "postgresql": {
             "supported": true,
             "notes": "PostgreSQL JSONB syntax"
           },
           "mysql2": {
-            "supported": true,
-            "notes": "json_extract function"
-          },
-          "hyperdrive-postgresql": {
-            "supported": true,
-            "notes": "PostgreSQL JSONB syntax"
-          },
-          "hyperdrive-mysql": {
             "supported": true,
             "notes": "json_extract function"
           }
@@ -662,11 +539,7 @@
             "supported": true,
             "notes": "json_set function"
           },
-          "pglite": {
-            "supported": true,
-            "notes": "PostgreSQL jsonb_set"
-          },
-          "sqlite3": {
+          "bun-sqlite": {
             "supported": true,
             "notes": "json_set function"
           },
@@ -674,27 +547,23 @@
             "supported": true,
             "notes": "json_set function"
           },
+          "sqlite3": {
+            "supported": true,
+            "notes": "json_set function"
+          },
           "cloudflare-d1": {
             "supported": true,
             "notes": "json_set function"
           },
-          "bun-sqlite": {
+          "pglite": {
             "supported": true,
-            "notes": "json_set function"
+            "notes": "PostgreSQL jsonb_set"
           },
           "postgresql": {
             "supported": true,
             "notes": "PostgreSQL jsonb_set"
           },
           "mysql2": {
-            "supported": true,
-            "notes": "json_set function"
-          },
-          "hyperdrive-postgresql": {
-            "supported": true,
-            "notes": "PostgreSQL jsonb_set"
-          },
-          "hyperdrive-mysql": {
             "supported": true,
             "notes": "json_set function"
           }
@@ -711,11 +580,7 @@
             "supported": true,
             "notes": "json_array function"
           },
-          "pglite": {
-            "supported": true,
-            "notes": "PostgreSQL jsonb_build_array"
-          },
-          "sqlite3": {
+          "bun-sqlite": {
             "supported": true,
             "notes": "json_array function"
           },
@@ -723,27 +588,23 @@
             "supported": true,
             "notes": "json_array function"
           },
+          "sqlite3": {
+            "supported": true,
+            "notes": "json_array function"
+          },
           "cloudflare-d1": {
             "supported": true,
             "notes": "json_array function"
           },
-          "bun-sqlite": {
+          "pglite": {
             "supported": true,
-            "notes": "json_array function"
+            "notes": "PostgreSQL jsonb_build_array"
           },
           "postgresql": {
             "supported": true,
             "notes": "PostgreSQL jsonb_build_array"
           },
           "mysql2": {
-            "supported": true,
-            "notes": "json_array function"
-          },
-          "hyperdrive-postgresql": {
-            "supported": true,
-            "notes": "PostgreSQL jsonb_build_array"
-          },
-          "hyperdrive-mysql": {
             "supported": true,
             "notes": "json_array function"
           }
@@ -754,52 +615,44 @@
         "support": {
           "better-sqlite3": {
             "supported": false,
-            "notes": "PostgreSQL-specific feature",
-            "error": "unrecognized token: \":\""
+            "error": "unrecognized token: \":\"",
+            "notes": "PostgreSQL-specific feature"
           },
           "libsql": {
             "supported": false,
-            "notes": "PostgreSQL-specific feature",
-            "error": "SQLITE_ERROR: unrecognized token: \":\""
-          },
-          "pglite": {
-            "supported": true
-          },
-          "sqlite3": {
-            "supported": false,
-            "notes": "PostgreSQL-specific feature",
-            "error": "SQLITE_ERROR: unrecognized token: \":\""
-          },
-          "node-sqlite": {
-            "supported": false,
-            "notes": "PostgreSQL-specific feature",
-            "error": "unrecognized token: \":\""
-          },
-          "cloudflare-d1": {
-            "supported": false,
-            "notes": "PostgreSQL-specific feature",
-            "error": "D1_ERROR: unrecognized token: \":\" at offset 25: SQLITE_ERROR"
+            "error": "SQLITE_ERROR: unrecognized token: \":\"",
+            "notes": "PostgreSQL-specific feature"
           },
           "bun-sqlite": {
             "supported": false,
-            "notes": "PostgreSQL-specific feature",
-            "error": "unrecognized token: \":\""
+            "error": "unrecognized token: \":\"",
+            "notes": "PostgreSQL-specific feature"
+          },
+          "node-sqlite": {
+            "supported": false,
+            "error": "unrecognized token: \":\"",
+            "notes": "PostgreSQL-specific feature"
+          },
+          "sqlite3": {
+            "supported": false,
+            "error": "SQLITE_ERROR: unrecognized token: \":\"",
+            "notes": "PostgreSQL-specific feature"
+          },
+          "cloudflare-d1": {
+            "supported": false,
+            "error": "D1_ERROR: unrecognized token: \":\" at offset 25: SQLITE_ERROR",
+            "notes": "PostgreSQL-specific feature"
+          },
+          "pglite": {
+            "supported": true
           },
           "postgresql": {
             "supported": true
           },
           "mysql2": {
             "supported": false,
-            "notes": "PostgreSQL-specific feature",
-            "error": "You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '::jsonb @> '{\"a\": 1}'::jsonb as val' at line 1"
-          },
-          "hyperdrive-postgresql": {
-            "supported": true
-          },
-          "hyperdrive-mysql": {
-            "supported": false,
-            "notes": "PostgreSQL-specific feature",
-            "error": "You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '::jsonb @> '{\"a\": 1}'::jsonb as val' at line 1"
+            "error": "You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '::jsonb @> '{\"a\": 1}'::jsonb as val' at line 1",
+            "notes": "PostgreSQL-specific feature"
           }
         }
       }
@@ -814,19 +667,19 @@
           "libsql": {
             "supported": true
           },
-          "pglite": {
-            "supported": true
-          },
-          "sqlite3": {
+          "bun-sqlite": {
             "supported": true
           },
           "node-sqlite": {
             "supported": true
           },
+          "sqlite3": {
+            "supported": true
+          },
           "cloudflare-d1": {
             "supported": true
           },
-          "bun-sqlite": {
+          "pglite": {
             "supported": true
           },
           "postgresql": {
@@ -834,16 +687,8 @@
           },
           "mysql2": {
             "supported": false,
-            "notes": "Not supported in MySQL",
-            "error": "You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'RETURNING id, name' at line 1"
-          },
-          "hyperdrive-postgresql": {
-            "supported": true
-          },
-          "hyperdrive-mysql": {
-            "supported": false,
-            "notes": "Not supported in MySQL",
-            "error": "You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'RETURNING id, name' at line 1"
+            "error": "You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'RETURNING id, name' at line 1",
+            "notes": "Not supported in MySQL"
           }
         }
       },
@@ -856,32 +701,25 @@
           "libsql": {
             "supported": true
           },
-          "pglite": {
-            "supported": true
-          },
-          "sqlite3": {
+          "bun-sqlite": {
             "supported": true
           },
           "node-sqlite": {
             "supported": true
           },
+          "sqlite3": {
+            "supported": true
+          },
           "cloudflare-d1": {
             "supported": true
           },
-          "bun-sqlite": {
+          "pglite": {
             "supported": true
           },
           "postgresql": {
             "supported": true
           },
           "mysql2": {
-            "supported": false,
-            "error": "You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'CONFLICT(id) DO UPDATE SET name = 'updated'' at line 1"
-          },
-          "hyperdrive-postgresql": {
-            "supported": true
-          },
-          "hyperdrive-mysql": {
             "supported": false,
             "error": "You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'CONFLICT(id) DO UPDATE SET name = 'updated'' at line 1"
           }
@@ -892,53 +730,45 @@
         "support": {
           "better-sqlite3": {
             "supported": false,
-            "notes": "MySQL-specific syntax",
-            "error": "near \"DUPLICATE\": syntax error"
+            "error": "near \"DUPLICATE\": syntax error",
+            "notes": "MySQL-specific syntax"
           },
           "libsql": {
             "supported": false,
-            "notes": "MySQL-specific syntax",
-            "error": "SQLITE_ERROR: near \"DUPLICATE\": syntax error"
-          },
-          "pglite": {
-            "supported": false,
-            "notes": "MySQL-specific syntax",
-            "error": "syntax error at or near \"DUPLICATE\""
-          },
-          "sqlite3": {
-            "supported": false,
-            "notes": "MySQL-specific syntax",
-            "error": "SQLITE_ERROR: near \"DUPLICATE\": syntax error"
-          },
-          "node-sqlite": {
-            "supported": false,
-            "notes": "MySQL-specific syntax",
-            "error": "near \"DUPLICATE\": syntax error"
-          },
-          "cloudflare-d1": {
-            "supported": false,
-            "notes": "MySQL-specific syntax",
-            "error": "Cannot read properties of undefined (reading 'duration')"
+            "error": "SQLITE_ERROR: near \"DUPLICATE\": syntax error",
+            "notes": "MySQL-specific syntax"
           },
           "bun-sqlite": {
             "supported": false,
-            "notes": "MySQL-specific syntax",
-            "error": "near \"DUPLICATE\": syntax error"
+            "error": "near \"DUPLICATE\": syntax error",
+            "notes": "MySQL-specific syntax"
+          },
+          "node-sqlite": {
+            "supported": false,
+            "error": "near \"DUPLICATE\": syntax error",
+            "notes": "MySQL-specific syntax"
+          },
+          "sqlite3": {
+            "supported": false,
+            "error": "SQLITE_ERROR: near \"DUPLICATE\": syntax error",
+            "notes": "MySQL-specific syntax"
+          },
+          "cloudflare-d1": {
+            "supported": false,
+            "error": "D1_ERROR: near \"DUPLICATE\": syntax error at offset 57: SQLITE_ERROR",
+            "notes": "MySQL-specific syntax"
+          },
+          "pglite": {
+            "supported": false,
+            "error": "syntax error at or near \"DUPLICATE\"",
+            "notes": "MySQL-specific syntax"
           },
           "postgresql": {
             "supported": false,
-            "notes": "MySQL-specific syntax",
-            "error": "syntax error at or near \"DUPLICATE\""
+            "error": "syntax error at or near \"DUPLICATE\"",
+            "notes": "MySQL-specific syntax"
           },
           "mysql2": {
-            "supported": true
-          },
-          "hyperdrive-postgresql": {
-            "supported": false,
-            "notes": "MySQL-specific syntax",
-            "error": "syntax error at or near \"DUPLICATE\""
-          },
-          "hyperdrive-mysql": {
             "supported": true
           }
         }
@@ -952,37 +782,29 @@
           "libsql": {
             "supported": true
           },
-          "pglite": {
-            "supported": false,
-            "notes": "SQLite/MySQL syntax",
-            "error": "syntax error at or near \"REPLACE\""
-          },
-          "sqlite3": {
+          "bun-sqlite": {
             "supported": true
           },
           "node-sqlite": {
             "supported": true
           },
+          "sqlite3": {
+            "supported": true
+          },
           "cloudflare-d1": {
             "supported": true
           },
-          "bun-sqlite": {
-            "supported": true
+          "pglite": {
+            "supported": false,
+            "error": "syntax error at or near \"REPLACE\"",
+            "notes": "SQLite/MySQL syntax"
           },
           "postgresql": {
             "supported": false,
-            "notes": "SQLite/MySQL syntax",
-            "error": "syntax error at or near \"REPLACE\""
+            "error": "syntax error at or near \"REPLACE\"",
+            "notes": "SQLite/MySQL syntax"
           },
           "mysql2": {
-            "supported": true
-          },
-          "hyperdrive-postgresql": {
-            "supported": false,
-            "notes": "SQLite/MySQL syntax",
-            "error": "syntax error at or near \"REPLACE\""
-          },
-          "hyperdrive-mysql": {
             "supported": true
           }
         }
@@ -996,31 +818,25 @@
           "libsql": {
             "supported": true
           },
-          "pglite": {
-            "supported": true
-          },
-          "sqlite3": {
+          "bun-sqlite": {
             "supported": true
           },
           "node-sqlite": {
             "supported": true
           },
+          "sqlite3": {
+            "supported": true
+          },
           "cloudflare-d1": {
             "supported": true
           },
-          "bun-sqlite": {
+          "pglite": {
             "supported": true
           },
           "postgresql": {
             "supported": true
           },
           "mysql2": {
-            "supported": true
-          },
-          "hyperdrive-postgresql": {
-            "supported": true
-          },
-          "hyperdrive-mysql": {
             "supported": true
           }
         }
@@ -1034,31 +850,25 @@
           "libsql": {
             "supported": true
           },
-          "pglite": {
-            "supported": true
-          },
-          "sqlite3": {
+          "bun-sqlite": {
             "supported": true
           },
           "node-sqlite": {
             "supported": true
           },
+          "sqlite3": {
+            "supported": true
+          },
           "cloudflare-d1": {
             "supported": true
           },
-          "bun-sqlite": {
+          "pglite": {
             "supported": true
           },
           "postgresql": {
             "supported": true
           },
           "mysql2": {
-            "supported": true
-          },
-          "hyperdrive-postgresql": {
-            "supported": true
-          },
-          "hyperdrive-mysql": {
             "supported": true
           }
         }
@@ -1072,31 +882,25 @@
           "libsql": {
             "supported": true
           },
-          "pglite": {
-            "supported": true
-          },
-          "sqlite3": {
+          "bun-sqlite": {
             "supported": true
           },
           "node-sqlite": {
             "supported": true
           },
+          "sqlite3": {
+            "supported": true
+          },
           "cloudflare-d1": {
             "supported": true
           },
-          "bun-sqlite": {
+          "pglite": {
             "supported": true
           },
           "postgresql": {
             "supported": true
           },
           "mysql2": {
-            "supported": true
-          },
-          "hyperdrive-postgresql": {
-            "supported": true
-          },
-          "hyperdrive-mysql": {
             "supported": true
           }
         }
@@ -1110,31 +914,25 @@
           "libsql": {
             "supported": true
           },
-          "pglite": {
-            "supported": true
-          },
-          "sqlite3": {
+          "bun-sqlite": {
             "supported": true
           },
           "node-sqlite": {
             "supported": true
           },
+          "sqlite3": {
+            "supported": true
+          },
           "cloudflare-d1": {
             "supported": true
           },
-          "bun-sqlite": {
+          "pglite": {
             "supported": true
           },
           "postgresql": {
             "supported": true
           },
           "mysql2": {
-            "supported": true
-          },
-          "hyperdrive-postgresql": {
-            "supported": true
-          },
-          "hyperdrive-mysql": {
             "supported": true
           }
         }
@@ -1148,31 +946,25 @@
           "libsql": {
             "supported": true
           },
-          "pglite": {
-            "supported": true
-          },
-          "sqlite3": {
+          "bun-sqlite": {
             "supported": true
           },
           "node-sqlite": {
             "supported": true
           },
+          "sqlite3": {
+            "supported": true
+          },
           "cloudflare-d1": {
             "supported": true
           },
-          "bun-sqlite": {
+          "pglite": {
             "supported": true
           },
           "postgresql": {
             "supported": true
           },
           "mysql2": {
-            "supported": true
-          },
-          "hyperdrive-postgresql": {
-            "supported": true
-          },
-          "hyperdrive-mysql": {
             "supported": true
           }
         }
@@ -1183,48 +975,31 @@
         "description": "Full-text search",
         "support": {
           "better-sqlite3": {
-            "supported": true,
-            "notes": "SQLite FTS5"
+            "supported": true
           },
           "libsql": {
-            "supported": true,
-            "notes": "SQLite FTS5"
-          },
-          "pglite": {
-            "supported": true,
-            "notes": "PostgreSQL tsvector"
-          },
-          "sqlite3": {
-            "supported": true,
-            "notes": "SQLite FTS5"
-          },
-          "node-sqlite": {
-            "supported": true,
-            "notes": "SQLite FTS5"
-          },
-          "cloudflare-d1": {
-            "supported": true,
-            "notes": "SQLite FTS5"
+            "supported": true
           },
           "bun-sqlite": {
-            "supported": true,
-            "notes": "SQLite FTS5"
+            "supported": true
+          },
+          "node-sqlite": {
+            "supported": true
+          },
+          "sqlite3": {
+            "supported": true
+          },
+          "cloudflare-d1": {
+            "supported": true
+          },
+          "pglite": {
+            "supported": true
           },
           "postgresql": {
-            "supported": true,
-            "notes": "PostgreSQL tsvector"
+            "supported": true
           },
           "mysql2": {
-            "supported": false,
-            "error": "FTS5: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'VIRTUAL TABLE _test_fts USING fts5(content)' at line 1; tsvector: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '@@ to_tsquery('hello')' at line 1; FULLTEXT: Can't find FULLTEXT index matching the column list"
-          },
-          "hyperdrive-postgresql": {
-            "supported": true,
-            "notes": "PostgreSQL tsvector"
-          },
-          "hyperdrive-mysql": {
-            "supported": false,
-            "error": "FTS5: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'VIRTUAL TABLE _test_fts USING fts5(content)' at line 1; tsvector: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '@@ to_tsquery('hello')' at line 1; FULLTEXT: Can't find FULLTEXT index matching the column list"
+            "supported": true
           }
         }
       },
@@ -1232,48 +1007,31 @@
         "description": "FTS ranking/scoring",
         "support": {
           "better-sqlite3": {
-            "supported": true,
-            "notes": "SQLite FTS5 bm25"
+            "supported": true
           },
           "libsql": {
-            "supported": true,
-            "notes": "SQLite FTS5 bm25"
-          },
-          "pglite": {
-            "supported": true,
-            "notes": "PostgreSQL ts_rank"
-          },
-          "sqlite3": {
-            "supported": true,
-            "notes": "SQLite FTS5 bm25"
-          },
-          "node-sqlite": {
-            "supported": true,
-            "notes": "SQLite FTS5 bm25"
-          },
-          "cloudflare-d1": {
-            "supported": true,
-            "notes": "SQLite FTS5 bm25"
+            "supported": true
           },
           "bun-sqlite": {
-            "supported": true,
-            "notes": "SQLite FTS5 bm25"
+            "supported": true
+          },
+          "node-sqlite": {
+            "supported": true
+          },
+          "sqlite3": {
+            "supported": true
+          },
+          "cloudflare-d1": {
+            "supported": true
+          },
+          "pglite": {
+            "supported": true
           },
           "postgresql": {
-            "supported": true,
-            "notes": "PostgreSQL ts_rank"
+            "supported": true
           },
           "mysql2": {
-            "supported": false,
-            "error": "bm25: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'VIRTUAL TABLE _test_fts_rank USING fts5(content)' at line 1; ts_rank: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'rank FROM _test_fts_rank WHERE to_tsvector('english', content) @@ to_tsquery('he' at line 1"
-          },
-          "hyperdrive-postgresql": {
-            "supported": true,
-            "notes": "PostgreSQL ts_rank"
-          },
-          "hyperdrive-mysql": {
-            "supported": false,
-            "error": "bm25: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'VIRTUAL TABLE _test_fts_rank USING fts5(content)' at line 1; ts_rank: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'rank FROM _test_fts_rank WHERE to_tsvector('english', content) @@ to_tsquery('he' at line 1"
+            "supported": true
           }
         }
       }
@@ -1288,34 +1046,26 @@
           "libsql": {
             "supported": true
           },
-          "pglite": {
-            "supported": true
-          },
-          "sqlite3": {
+          "bun-sqlite": {
             "supported": true
           },
           "node-sqlite": {
             "supported": true
           },
+          "sqlite3": {
+            "supported": true
+          },
           "cloudflare-d1": {
             "supported": true
           },
-          "bun-sqlite": {
+          "pglite": {
             "supported": true
           },
           "postgresql": {
             "supported": true
           },
           "mysql2": {
-            "supported": false,
-            "notes": "Foreign keys not enforced"
-          },
-          "hyperdrive-postgresql": {
             "supported": true
-          },
-          "hyperdrive-mysql": {
-            "supported": false,
-            "notes": "Foreign keys not enforced"
           }
         }
       },
@@ -1328,31 +1078,25 @@
           "libsql": {
             "supported": true
           },
-          "pglite": {
-            "supported": true
-          },
-          "sqlite3": {
+          "bun-sqlite": {
             "supported": true
           },
           "node-sqlite": {
             "supported": true
           },
+          "sqlite3": {
+            "supported": true
+          },
           "cloudflare-d1": {
             "supported": true
           },
-          "bun-sqlite": {
+          "pglite": {
             "supported": true
           },
           "postgresql": {
             "supported": true
           },
           "mysql2": {
-            "supported": true
-          },
-          "hyperdrive-postgresql": {
-            "supported": true
-          },
-          "hyperdrive-mysql": {
             "supported": true
           }
         }
@@ -1366,31 +1110,25 @@
           "libsql": {
             "supported": true
           },
-          "pglite": {
-            "supported": true
-          },
-          "sqlite3": {
+          "bun-sqlite": {
             "supported": true
           },
           "node-sqlite": {
             "supported": true
           },
+          "sqlite3": {
+            "supported": true
+          },
           "cloudflare-d1": {
             "supported": true
           },
-          "bun-sqlite": {
+          "pglite": {
             "supported": true
           },
           "postgresql": {
             "supported": true
           },
           "mysql2": {
-            "supported": true
-          },
-          "hyperdrive-postgresql": {
-            "supported": true
-          },
-          "hyperdrive-mysql": {
             "supported": true
           }
         }
@@ -1401,41 +1139,30 @@
         "description": "Prepared statements",
         "support": {
           "better-sqlite3": {
-            "supported": false,
-            "error": "This statement does not return data. Use run() instead"
+            "supported": true
           },
           "libsql": {
             "supported": true
           },
-          "pglite": {
-            "supported": false,
-            "error": "syntax error at or near \",\""
-          },
-          "sqlite3": {
+          "bun-sqlite": {
             "supported": true
           },
           "node-sqlite": {
             "supported": true
           },
-          "cloudflare-d1": {
-            "supported": false,
-            "error": "D1_ERROR: Wrong number of parameter bindings for SQL query."
+          "sqlite3": {
+            "supported": true
           },
-          "bun-sqlite": {
+          "cloudflare-d1": {
+            "supported": true
+          },
+          "pglite": {
             "supported": true
           },
           "postgresql": {
-            "supported": false,
-            "error": "syntax error at or near \",\""
-          },
-          "mysql2": {
             "supported": true
           },
-          "hyperdrive-postgresql": {
-            "supported": false,
-            "error": "syntax error at or near \",\""
-          },
-          "hyperdrive-mysql": {
+          "mysql2": {
             "supported": true
           }
         }
@@ -1449,31 +1176,25 @@
           "libsql": {
             "supported": true
           },
-          "pglite": {
-            "supported": true
-          },
-          "sqlite3": {
+          "bun-sqlite": {
             "supported": true
           },
           "node-sqlite": {
             "supported": true
           },
+          "sqlite3": {
+            "supported": true
+          },
           "cloudflare-d1": {
             "supported": true
           },
-          "bun-sqlite": {
+          "pglite": {
             "supported": true
           },
           "postgresql": {
             "supported": true
           },
           "mysql2": {
-            "supported": true
-          },
-          "hyperdrive-postgresql": {
-            "supported": true
-          },
-          "hyperdrive-mysql": {
             "supported": true
           }
         }

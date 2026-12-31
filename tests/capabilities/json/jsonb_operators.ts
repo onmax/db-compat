@@ -7,7 +7,7 @@ export const capability: CapabilityTest = {
   async test(driver) {
     try {
       const result = await driver.query(`SELECT '{"a": 1, "b": 2}'::jsonb @> '{"a": 1}'::jsonb as val`)
-      return { supported: result.rows.length >= 1 }
+      return { supported: result.rows[0]?.val === true }
     }
     catch (error) {
       return { supported: false, error: (error as Error).message, notes: 'PostgreSQL-specific feature' }
