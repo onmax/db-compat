@@ -16,6 +16,7 @@ testTarget({
     batch_atomicity: false,
     foreign_keys: true,
     prepared_statements: true,
+    type_boolean: false,
   },
 })
 

@@ -13,6 +13,8 @@ Each capability in the matrix represents a specific SQL feature test:
 
 A gray dash means there is no test result. D1 runs locally in Miniflare and reports the workerd runtime version. The other targets report their database engine version. PlanetScale and Hyperdrive have no results because they require hosted services.
 
+For column types, supported means that the database declares a native type with the expected value domain and that a valid value survives a SQL round trip. SQLite affinity accepts unrelated values, and MySQL's BOOLEAN alias accepts integers outside the boolean domain. These show as unsupported in the SQL types section. Session-specific coercion of malformed input is outside this test. JSON operations have their own results and can work even when the database has no native JSON column type.
+
 ## Test Categories
 
 - **Transactions** - BEGIN, COMMIT, ROLLBACK, SAVEPOINT, batch atomicity

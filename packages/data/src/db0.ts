@@ -25,12 +25,12 @@ export function getDb0Capabilities(data: CompatibilityDataV2, targetId: string):
   if (!target)
     return undefined
 
-  const types = data.sql.types
+  const { json, types } = data.sql
   const tx = data.sql.transactions
 
   return {
-    supportsJSON: types.type_json.support[id]?.supported ?? false,
-    supportsBooleans: target.dialect !== 'sqlite',
+    supportsJSON: types.type_json.support[id]?.supported === true || json.JSON_EXTRACT.support[id]?.supported === true,
+    supportsBooleans: types.type_boolean.support[id]?.supported ?? false,
     supportsArrays: types.type_array.support[id]?.supported ?? false,
     supportsDates: types.type_date.support[id]?.supported ?? false,
     supportsUUIDs: types.type_uuid.support[id]?.supported ?? false,

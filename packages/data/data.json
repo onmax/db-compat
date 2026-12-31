@@ -239,22 +239,28 @@
         "description": "Boolean type support",
         "support": {
           "better-sqlite3": {
-            "supported": true
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text. SQLite uses integers for boolean values."
           },
           "libsql": {
-            "supported": true
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text. SQLite uses integers for boolean values."
           },
           "bun-sqlite": {
-            "supported": true
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text. SQLite uses integers for boolean values."
           },
           "node-sqlite": {
-            "supported": true
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text. SQLite uses integers for boolean values."
           },
           "sqlite3": {
-            "supported": true
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text. SQLite uses integers for boolean values."
           },
           "cloudflare-d1": {
-            "supported": true
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text. SQLite uses integers for boolean values."
           },
           "pglite": {
             "supported": true
@@ -263,7 +269,8 @@
             "supported": true
           },
           "mysql2": {
-            "supported": true
+            "supported": false,
+            "notes": "MySQL declares BOOLEAN as TINYINT and stores values such as 7."
           }
         }
       },
@@ -271,22 +278,28 @@
         "description": "JSON/JSONB column type",
         "support": {
           "better-sqlite3": {
-            "supported": true
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text, including invalid JSON. SQLite JSON functions still work on valid JSON."
           },
           "libsql": {
-            "supported": true
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text, including invalid JSON. SQLite JSON functions still work on valid JSON."
           },
           "bun-sqlite": {
-            "supported": true
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text, including invalid JSON. SQLite JSON functions still work on valid JSON."
           },
           "node-sqlite": {
-            "supported": true
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text, including invalid JSON. SQLite JSON functions still work on valid JSON."
           },
           "sqlite3": {
-            "supported": true
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text, including invalid JSON. SQLite JSON functions still work on valid JSON."
           },
           "cloudflare-d1": {
-            "supported": true
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text, including invalid JSON. SQLite JSON functions still work on valid JSON."
           },
           "pglite": {
             "supported": true
@@ -303,22 +316,28 @@
         "description": "Array column type",
         "support": {
           "better-sqlite3": {
-            "supported": true
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text. SQLite has no native array column type."
           },
           "libsql": {
-            "supported": true
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text. SQLite has no native array column type."
           },
           "bun-sqlite": {
-            "supported": true
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text. SQLite has no native array column type."
           },
           "node-sqlite": {
-            "supported": true
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text. SQLite has no native array column type."
           },
           "sqlite3": {
-            "supported": true
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text. SQLite has no native array column type."
           },
           "cloudflare-d1": {
-            "supported": true
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text. SQLite has no native array column type."
           },
           "pglite": {
             "supported": true
@@ -328,8 +347,7 @@
           },
           "mysql2": {
             "supported": false,
-            "error": "You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '[])' at line 1",
-            "notes": "Array types only supported in PostgreSQL"
+            "notes": "MySQL rejects the INTEGER[] column declaration."
           }
         }
       },
@@ -337,22 +355,28 @@
         "description": "DATE type",
         "support": {
           "better-sqlite3": {
-            "supported": true
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text. SQLite date functions can still operate on date strings."
           },
           "libsql": {
-            "supported": true
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text. SQLite date functions can still operate on date strings."
           },
           "bun-sqlite": {
-            "supported": true
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text. SQLite date functions can still operate on date strings."
           },
           "node-sqlite": {
-            "supported": true
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text. SQLite date functions can still operate on date strings."
           },
           "sqlite3": {
-            "supported": true
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text. SQLite date functions can still operate on date strings."
           },
           "cloudflare-d1": {
-            "supported": true
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text. SQLite date functions can still operate on date strings."
           },
           "pglite": {
             "supported": true
@@ -369,22 +393,28 @@
         "description": "TIMESTAMP type",
         "support": {
           "better-sqlite3": {
-            "supported": true
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text. SQLite date functions can still operate on timestamp strings."
           },
           "libsql": {
-            "supported": true
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text. SQLite date functions can still operate on timestamp strings."
           },
           "bun-sqlite": {
-            "supported": true
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text. SQLite date functions can still operate on timestamp strings."
           },
           "node-sqlite": {
-            "supported": true
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text. SQLite date functions can still operate on timestamp strings."
           },
           "sqlite3": {
-            "supported": true
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text. SQLite date functions can still operate on timestamp strings."
           },
           "cloudflare-d1": {
-            "supported": true
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text. SQLite date functions can still operate on timestamp strings."
           },
           "pglite": {
             "supported": true
@@ -401,22 +431,28 @@
         "description": "UUID type",
         "support": {
           "better-sqlite3": {
-            "supported": true
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text. SQLite has no native UUID column type."
           },
           "libsql": {
-            "supported": true
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text. SQLite has no native UUID column type."
           },
           "bun-sqlite": {
-            "supported": true
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text. SQLite has no native UUID column type."
           },
           "node-sqlite": {
-            "supported": true
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text. SQLite has no native UUID column type."
           },
           "sqlite3": {
-            "supported": true
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text. SQLite has no native UUID column type."
           },
           "cloudflare-d1": {
-            "supported": true
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text. SQLite has no native UUID column type."
           },
           "pglite": {
             "supported": true
@@ -426,8 +462,7 @@
           },
           "mysql2": {
             "supported": false,
-            "error": "You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'UUID)' at line 1",
-            "notes": "UUID type only native in PostgreSQL"
+            "notes": "MySQL rejects the UUID column declaration."
           }
         }
       },
@@ -435,28 +470,28 @@
         "description": "BIGINT type",
         "support": {
           "better-sqlite3": {
-            "supported": true,
-            "notes": "Exact in SQL. The default driver read loses precision above 2^53."
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text. SQLite can store 64-bit integers without enforcing the BIGINT domain."
           },
           "libsql": {
-            "supported": true,
-            "notes": "Exact in SQL. The default driver read throws for a value above 2^53."
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text. SQLite can store 64-bit integers without enforcing the BIGINT domain."
           },
           "bun-sqlite": {
-            "supported": true,
-            "notes": "Exact in SQL. The default driver read loses precision above 2^53."
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text. SQLite can store 64-bit integers without enforcing the BIGINT domain."
           },
           "node-sqlite": {
-            "supported": true,
-            "notes": "Exact in SQL. The default driver read throws for a value above 2^53."
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text. SQLite can store 64-bit integers without enforcing the BIGINT domain."
           },
           "sqlite3": {
-            "supported": true,
-            "notes": "Exact in SQL. The default driver read loses precision above 2^53."
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text. SQLite can store 64-bit integers without enforcing the BIGINT domain."
           },
           "cloudflare-d1": {
-            "supported": true,
-            "notes": "Exact in SQL. The default driver read loses precision above 2^53."
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text. SQLite can store 64-bit integers without enforcing the BIGINT domain."
           },
           "pglite": {
             "supported": true,
@@ -476,22 +511,28 @@
         "description": "DECIMAL/NUMERIC type",
         "support": {
           "better-sqlite3": {
-            "supported": true
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text. SQLite numeric affinity provides no fixed-precision decimal domain."
           },
           "libsql": {
-            "supported": true
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text. SQLite numeric affinity provides no fixed-precision decimal domain."
           },
           "bun-sqlite": {
-            "supported": true
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text. SQLite numeric affinity provides no fixed-precision decimal domain."
           },
           "node-sqlite": {
-            "supported": true
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text. SQLite numeric affinity provides no fixed-precision decimal domain."
           },
           "sqlite3": {
-            "supported": true
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text. SQLite numeric affinity provides no fixed-precision decimal domain."
           },
           "cloudflare-d1": {
-            "supported": true
+            "supported": false,
+            "notes": "The declaration accepts arbitrary text. SQLite numeric affinity provides no fixed-precision decimal domain."
           },
           "pglite": {
             "supported": true

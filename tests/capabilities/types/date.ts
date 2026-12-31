@@ -1,23 +1,15 @@
 import type { CapabilityTest } from '../../types'
+import { testNativeColumn } from './test-native-column'
 
 export const capability: CapabilityTest = {
   id: 'type_date',
   category: 'types',
   description: 'DATE type',
-  async test(driver) {
-    try {
-      await driver.exec('CREATE TABLE IF NOT EXISTS _test_date (val DATE)')
-      await driver.exec(`INSERT INTO _test_date (val) VALUES ('2024-01-15')`)
-      const result = await driver.query('SELECT * FROM _test_date')
-      await driver.exec('DROP TABLE _test_date')
-      return { supported: result.rows.length >= 1 }
-    }
-    catch (error) {
-      try {
-        await driver.exec('DROP TABLE _test_date')
-      }
-      catch {}
-      return { supported: false, error: (error as Error).message }
-    }
-  },
+  test: driver => testNativeColumn(driver, {
+    declaration: 'DATE',
+    nativeType: 'date',
+    value: '\'2024-01-15\'',
+    matches: 'val = DATE \'2024-01-15\'',
+    sqliteNote: 'The declaration accepts arbitrary text. SQLite date functions can still operate on date strings.',
+  }),
 }
