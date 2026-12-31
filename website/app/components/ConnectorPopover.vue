@@ -67,7 +67,7 @@ const docsUrl = computed(() => links[props.target]?.docs ?? '#')
             <span class="px-1.5 py-0.5 text-xs font-mono rounded bg-bg-subtle text-fg-muted">{{ meta?.version }}</span>
             <span class="px-1.5 py-0.5 text-xs font-mono rounded bg-bg-subtle text-fg-muted">{{ meta?.dialect }}</span>
           </div>
-          <div class="text-xs text-fg-subtle mb-3">Generated <NuxtTime :datetime="meta?.generatedAt" date-style="medium" /></div>
+          <div class="text-xs text-fg-subtle mb-3">Engine version {{ meta?.engineVersion }}</div>
         </template>
         <div v-else class="flex items-center gap-1.5 mb-3 text-xs text-yellow-600 dark:text-yellow-500">
           <UIcon name="carbon:warning" class="size-3.5" /> No test data yet

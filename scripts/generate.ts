@@ -1,166 +1,99 @@
-import type { CapabilityCategory, CapabilityResults, CompatibilityDataV2, TargetId } from '../packages/data/src/types'
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import type { CompatibilityDataV2, TargetId, TargetMetadata } from '../packages/data/src/types'
+import type { TargetRun } from './run-target'
+import { execFileSync } from 'node:child_process'
+import { readFileSync, writeFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import process from 'node:process'
-import { consola } from 'consola'
-import { resolve } from 'pathe'
-import { capabilities as capabilityDefs, sqlCategories, targets } from '../packages/data/src/index'
+import { fileURLToPath } from 'node:url'
+import { Miniflare } from 'miniflare'
+import { capabilities, sqlCategories, targets } from '../packages/data/src/index'
 import { createBetterSqlite3Driver } from '../tests/drivers/better-sqlite3'
+import { createD1Driver } from '../tests/drivers/cloudflare-d1'
 import { createLibsqlDriver } from '../tests/drivers/libsql'
 import { createMysql2Driver } from '../tests/drivers/mysql2'
 import { createNodeSqliteDriver } from '../tests/drivers/node-sqlite'
 import { createPgDriver } from '../tests/drivers/pg'
 import { createPgliteDriver } from '../tests/drivers/pglite'
 import { createSqlite3Driver } from '../tests/drivers/sqlite3'
-import { runAllTests } from '../tests/runner'
+import { packageVersion, runTarget } from './run-target'
 
-function getPackageVersion(pkg: string): string {
-  const pkgJson = resolve(import.meta.dirname, '../node_modules', pkg, 'package.json')
-  return JSON.parse(readFileSync(pkgJson, 'utf-8')).version
-}
+const check = process.argv[2] === '--check'
+if (process.argv.length > (check ? 3 : 2))
+  throw new Error('Usage: pnpm generate [--check]')
 
-const filter = process.argv[2]?.split(',').map(s => s.trim()) ?? []
+const { POSTGRESQL_URL, MYSQL_URL } = process.env
+if (!POSTGRESQL_URL || !MYSQL_URL)
+  throw new Error('Set POSTGRESQL_URL and MYSQL_URL to disposable databases before generating the matrix')
 
-function shouldRun(targetId: string): boolean {
-  if (filter.length === 0)
-    return true
-  return filter.some(f => targetId.includes(f))
-}
-
-async function generate() {
-  const results: Partial<Record<TargetId, CapabilityResults>> = {}
-
-  if (shouldRun('better-sqlite3')) {
-    consola.start('Testing better-sqlite3...')
-    const driver = createBetterSqlite3Driver()
-    results['better-sqlite3'] = await runAllTests(driver)
-    await driver.close()
+async function runLocalD1() {
+  const mf = new Miniflare({ modules: true, script: 'export default {}', d1Databases: ['DB'], port: 0 })
+  try {
+    const require = createRequire(import.meta.url)
+    const requireFromMiniflare = createRequire(require.resolve('miniflare/package.json'))
+    const workerdVersion: string = requireFromMiniflare('workerd/package.json').version
+    return await runTarget(createD1Driver(await mf.getD1Database('DB')), packageVersion('miniflare'), workerdVersion)
   }
-
-  if (shouldRun('libsql')) {
-    consola.start('Testing libsql...')
-    const driver = createLibsqlDriver()
-    results.libsql = await runAllTests(driver)
-    await driver.close()
-  }
-
-  if (shouldRun('pglite')) {
-    consola.start('Testing pglite...')
-    const driver = createPgliteDriver()
-    results.pglite = await runAllTests(driver)
-    await driver.close()
-  }
-
-  if (shouldRun('postgresql') && process.env.POSTGRESQL_URL) {
-    consola.start('Testing postgresql...')
-    const driver = await createPgDriver(process.env.POSTGRESQL_URL)
-    results.postgresql = await runAllTests(driver)
-    await driver.close()
-  }
-
-  if (shouldRun('mysql2') && process.env.MYSQL_URL) {
-    consola.start('Testing mysql2...')
-    const driver = await createMysql2Driver(process.env.MYSQL_URL)
-    results.mysql2 = await runAllTests(driver)
-    await driver.close()
-  }
-
-  if (shouldRun('sqlite3')) {
-    consola.start('Testing sqlite3...')
-    const driver = await createSqlite3Driver()
-    results.sqlite3 = await runAllTests(driver)
-    await driver.close()
-  }
-
-  if (shouldRun('node-sqlite')) {
-    consola.start('Testing node-sqlite...')
-    const driver = await createNodeSqliteDriver()
-    results['node-sqlite'] = await runAllTests(driver)
-    await driver.close()
-  }
-
-  // Merge external results
-  const externalVersions: Record<string, string> = {}
-
-  const bunResultsPath = process.env.BUN_RESULTS_PATH
-  if (bunResultsPath && existsSync(bunResultsPath) && shouldRun('bun-sqlite')) {
-    consola.info('Merging bun-sqlite results...')
-    const data = JSON.parse(readFileSync(bunResultsPath, 'utf-8'))
-    Object.assign(results, data.results)
-    Object.assign(externalVersions, data.versions)
-  }
-
-  const d1ResultsPath = process.env.D1_RESULTS_PATH
-  if (d1ResultsPath && existsSync(d1ResultsPath) && shouldRun('d1')) {
-    consola.info('Merging cloudflare-d1 results...')
-    const data = JSON.parse(readFileSync(d1ResultsPath, 'utf-8'))
-    Object.assign(results, data.results)
-    Object.assign(externalVersions, data.versions)
-  }
-
-  // Load existing data for merging
-  const outPath = resolve(import.meta.dirname, '../packages/data/data.json')
-  const existingData: CompatibilityDataV2 | null = existsSync(outPath) ? JSON.parse(readFileSync(outPath, 'utf-8')) : null
-
-  // Build v2 format
-  const testedTargets = Object.keys(results) as TargetId[]
-  const now = new Date().toISOString()
-  let anyTargetChanged = false
-  const v2: CompatibilityDataV2 = {
-    __meta: {
-      version: '0.1.0',
-      generatedAt: existingData?.__meta?.generatedAt ?? now,
-      targets: {
-        ...existingData?.__meta?.targets,
-        ...Object.fromEntries(testedTargets.map((id) => {
-          const def = targets.find(t => t.id === id)!
-          let version: string
-          if (externalVersions[id]) {
-            version = externalVersions[id]
-          }
-          else if (id === 'node-sqlite') {
-            version = process.version.replace('v', '')
-          }
-          else {
-            version = getPackageVersion(def.driver)
-          }
-          const existing = existingData?.__meta?.targets?.[id]
-          const changed = existing?.version !== version
-          if (changed)
-            anyTargetChanged = true
-          return [id, { driver: def.driver, version, dialect: def.dialect, generatedAt: changed ? now : (existing?.generatedAt ?? now) }]
-        })),
-      } as CompatibilityDataV2['__meta']['targets'],
-    },
-    sql: {} as CompatibilityDataV2['sql'],
-  }
-
-  for (const cat of sqlCategories) {
-    v2.sql[cat] = {}
-    const caps = capabilityDefs.filter(c => c.category === cat)
-    for (const cap of caps) {
-      v2.sql[cat][cap.id] = {
-        description: cap.description,
-        support: {
-          ...existingData?.sql?.[cat]?.[cap.id]?.support,
-          ...Object.fromEntries(testedTargets.map((targetId) => {
-            const r = results[targetId]![cap.id]
-            return [targetId, { supported: r.supported, ...(r.notes && { notes: r.notes }), ...(r.error && { error: r.error }) }]
-          })),
-        } as CompatibilityDataV2['sql'][CapabilityCategory][string]['support'],
-      }
-    }
-  }
-
-  if (anyTargetChanged)
-    v2.__meta.generatedAt = now
-
-  writeFileSync(outPath, `${JSON.stringify(v2, null, 2)}\n`)
-  consola.success(`Results written to ${outPath}`)
-
-  for (const [target, caps] of Object.entries(results)) {
-    const supported = Object.values(caps).filter(c => c.supported).length
-    consola.info(`${target}: ${supported}/${Object.values(caps).length} capabilities`)
+  finally {
+    await mf.dispose()
   }
 }
 
-generate().catch(consola.error)
+const unmeasuredTargets = ['hyperdrive-postgresql', 'hyperdrive-mysql', 'planetscale'] as const
+type MeasuredTargetId = Exclude<TargetId, typeof unmeasuredTargets[number]>
+
+function isMeasured(id: TargetId): id is MeasuredTargetId {
+  return !(unmeasuredTargets as readonly TargetId[]).includes(id)
+}
+
+const runners = {
+  'better-sqlite3': () => runTarget(createBetterSqlite3Driver(), packageVersion('better-sqlite3')),
+  'libsql': () => runTarget(createLibsqlDriver(), packageVersion('@libsql/client')),
+  'bun-sqlite': () => JSON.parse(execFileSync('bun', ['run', fileURLToPath(new URL('./generate-bun.ts', import.meta.url))], { encoding: 'utf8' })) as TargetRun,
+  'node-sqlite': async () => runTarget(await createNodeSqliteDriver(), process.versions.node),
+  'sqlite3': async () => runTarget(await createSqlite3Driver(), packageVersion('sqlite3')),
+  'cloudflare-d1': runLocalD1,
+  'pglite': () => runTarget(createPgliteDriver(), packageVersion('@electric-sql/pglite')),
+  'postgresql': async () => runTarget(await createPgDriver(POSTGRESQL_URL), packageVersion('pg')),
+  'mysql2': async () => runTarget(await createMysql2Driver(MYSQL_URL), packageVersion('mysql2')),
+} satisfies Record<MeasuredTargetId, () => Promise<TargetRun> | TargetRun>
+
+const path = fileURLToPath(new URL('../packages/data/data.json', import.meta.url))
+const runs: [TargetId, TargetRun][] = []
+const metadata: Partial<Record<TargetId, TargetMetadata>> = {}
+
+for (const { id, driver, dialect } of targets) {
+  if (!isMeasured(id))
+    continue
+  console.log(`Testing ${id}`)
+  const { version, engineVersion, results } = await runners[id]()
+  if (!version || !engineVersion || capabilities.some(cap => typeof results[cap.id]?.supported !== 'boolean'))
+    throw new Error(`${id} did not produce a complete run`)
+  metadata[id] = { driver, version, dialect, engineVersion }
+  runs.push([id, { version, engineVersion, results }])
+}
+
+if (runs.length !== Object.keys(runners).length || runs.length !== Object.keys(metadata).length)
+  throw new Error('The target catalog must list each measured target exactly once')
+
+const data: CompatibilityDataV2 = {
+  __meta: {
+    version: '0.2.0',
+    targets: metadata,
+  },
+  sql: Object.fromEntries(sqlCategories.map(category => [
+    category,
+    Object.fromEntries(capabilities.filter(cap => cap.category === category).map(cap => [
+      cap.id,
+      { description: cap.description, support: Object.fromEntries(runs.map(([id, run]) => [id, run.results[cap.id]])) },
+    ])),
+  ])) as CompatibilityDataV2['sql'],
+}
+
+const output = `${JSON.stringify(data, null, 2)}\n`
+if (check) {
+  if (output !== readFileSync(path, 'utf8'))
+    throw new Error('data.json differs from fresh runs. Run pnpm generate and commit the generated data.')
+}
+else {
+  writeFileSync(path, output)
+}

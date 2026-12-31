@@ -12,11 +12,17 @@ export interface CapabilityEntry {
   support: Partial<Record<TargetId, CapabilityResult>>
 }
 
+export interface TargetMetadata {
+  driver: string
+  version: string
+  dialect: Dialect
+  engineVersion: string
+}
+
 export interface CompatibilityDataV2 {
   __meta: {
     version: string
-    generatedAt: string
-    targets: Partial<Record<TargetId, { driver: string, version: string, dialect: Dialect, generatedAt: string }>>
+    targets: Partial<Record<TargetId, TargetMetadata>>
   }
   sql: Record<CapabilityCategory, Record<string, CapabilityEntry>>
 }
