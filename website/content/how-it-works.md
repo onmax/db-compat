@@ -11,6 +11,8 @@ Each capability in the matrix represents a specific SQL feature test:
 3. **Real Databases** - Tests run against actual database instances (in-memory or Docker containers)
 4. **Structured Results** - Results are stored in `packages/data/data.json` and rendered in this matrix
 
+A gray dash means there is no test result. D1 runs locally in Miniflare. PlanetScale and Hyperdrive have no results because they require hosted services.
+
 ## Test Categories
 
 - **Transactions** - BEGIN, COMMIT, ROLLBACK, SAVEPOINT, batch atomicity

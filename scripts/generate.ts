@@ -97,14 +97,6 @@ async function generate() {
     Object.assign(externalVersions, data.versions)
   }
 
-  const hyperdriveResultsPath = process.env.HYPERDRIVE_RESULTS_PATH
-  if (hyperdriveResultsPath && existsSync(hyperdriveResultsPath) && shouldRun('hyperdrive')) {
-    consola.info('Merging hyperdrive results...')
-    const data = JSON.parse(readFileSync(hyperdriveResultsPath, 'utf-8'))
-    Object.assign(results, data.results)
-    Object.assign(externalVersions, data.versions)
-  }
-
   // Load existing data for merging
   const outPath = resolve(import.meta.dirname, '../packages/data/data.json')
   const existingData: CompatibilityDataV2 | null = existsSync(outPath) ? JSON.parse(readFileSync(outPath, 'utf-8')) : null

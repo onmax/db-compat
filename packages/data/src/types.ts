@@ -9,14 +9,14 @@ export type Dialect = 'sqlite' | 'postgresql' | 'mysql'
 
 export interface CapabilityEntry {
   description: string
-  support: Record<TargetId, { supported: boolean, notes?: string, error?: string }>
+  support: Partial<Record<TargetId, CapabilityResult>>
 }
 
 export interface CompatibilityDataV2 {
   __meta: {
     version: string
     generatedAt: string
-    targets: Record<TargetId, { driver: string, version: string, dialect: Dialect, generatedAt: string }>
+    targets: Partial<Record<TargetId, { driver: string, version: string, dialect: Dialect, generatedAt: string }>>
   }
   sql: Record<CapabilityCategory, Record<string, CapabilityEntry>>
 }
