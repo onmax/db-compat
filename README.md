@@ -18,12 +18,10 @@ db-compat runs standardized tests against SQL databases to determine which featu
 
 ## Using the data
 
-```bash
-npm install @db-compat/data
-```
+[Build and install the data package](./packages/data/README.md#install) from this repository.
 
 ```ts
-import { capabilities, compatData, targets } from '@db-compat/data'
+import { compatData, targets } from 'db-compat-data'
 
 // Check if a target supports a capability
 const supportsJson = compatData.sql.json.JSON_EXTRACT.support['better-sqlite3'].supported
