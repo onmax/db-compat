@@ -1,4 +1,5 @@
 import type { CapabilityTest } from '../../types'
+import { jsonValue } from './value'
 
 export const capability: CapabilityTest = {
   id: 'JSON_ARRAY',
@@ -8,12 +9,12 @@ export const capability: CapabilityTest = {
     try {
       try {
         const result = await driver.query(`SELECT jsonb_build_array(1, 2, 3) as val`)
-        if (result.rows.length >= 1)
+        if (JSON.stringify(jsonValue(result.rows[0]?.val)) === '[1,2,3]')
           return { supported: true, notes: 'PostgreSQL jsonb_build_array' }
       }
       catch {}
       const result = await driver.query(`SELECT json_array(1, 2, 3) as val`)
-      return { supported: result.rows.length >= 1, notes: 'json_array function' }
+      return { supported: JSON.stringify(jsonValue(result.rows[0]?.val)) === '[1,2,3]', notes: 'json_array function' }
     }
     catch (error) {
       return { supported: false, error: (error as Error).message }

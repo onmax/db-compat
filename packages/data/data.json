@@ -103,8 +103,7 @@
             "supported": true
           },
           "mysql2": {
-            "supported": false,
-            "error": "This command is not supported in the prepared statement protocol yet"
+            "supported": true
           },
           "hyperdrive-postgresql": {
             "supported": true
@@ -145,8 +144,7 @@
             "supported": true
           },
           "mysql2": {
-            "supported": false,
-            "error": "This command is not supported in the prepared statement protocol yet"
+            "supported": true
           },
           "hyperdrive-postgresql": {
             "supported": true
@@ -187,8 +185,7 @@
             "supported": true
           },
           "mysql2": {
-            "supported": false,
-            "error": "This command is not supported in the prepared statement protocol yet"
+            "supported": true
           },
           "hyperdrive-postgresql": {
             "supported": true
@@ -229,8 +226,7 @@
             "supported": true
           },
           "mysql2": {
-            "supported": false,
-            "error": "This command is not supported in the prepared statement protocol yet"
+            "supported": true
           },
           "hyperdrive-postgresql": {
             "supported": true
@@ -246,35 +242,35 @@
         "support": {
           "better-sqlite3": {
             "supported": false,
-            "notes": "Batch not atomic - partial execution"
+            "notes": "The first statement persisted after the second failed"
           },
           "libsql": {
-            "supported": false,
-            "notes": "Batch not atomic - partial execution"
+            "supported": true
           },
           "pglite": {
             "supported": true
           },
           "sqlite3": {
             "supported": false,
-            "notes": "Batch not atomic - partial execution"
+            "notes": "The first statement persisted after the second failed"
           },
           "node-sqlite": {
             "supported": false,
-            "notes": "Batch not atomic - partial execution"
+            "notes": "The first statement persisted after the second failed"
           },
           "cloudflare-d1": {
             "supported": true
           },
           "bun-sqlite": {
             "supported": false,
-            "notes": "Batch not atomic - partial execution"
+            "notes": "The first statement persisted after the second failed"
           },
           "postgresql": {
             "supported": true
           },
           "mysql2": {
-            "supported": true
+            "supported": false,
+            "notes": "The first statement persisted after the second failed"
           },
           "hyperdrive-postgresql": {
             "supported": true
@@ -526,33 +522,40 @@
         "description": "BIGINT type",
         "support": {
           "better-sqlite3": {
-            "supported": true
+            "supported": true,
+            "notes": "Exact in SQL. The default driver read loses precision above 2^53."
           },
           "libsql": {
-            "supported": false,
-            "error": "Received integer which cannot be safely represented as a JavaScript number"
+            "supported": true,
+            "notes": "Exact in SQL. The default driver read throws for a value above 2^53."
           },
           "pglite": {
-            "supported": true
+            "supported": true,
+            "notes": "The default driver returns a bigint."
           },
           "sqlite3": {
-            "supported": true
+            "supported": true,
+            "notes": "Exact in SQL. The default driver read loses precision above 2^53."
           },
           "node-sqlite": {
-            "supported": false,
-            "error": "Value is too large to be represented as a JavaScript number: 9223372036854775807"
+            "supported": true,
+            "notes": "Exact in SQL. The default driver read throws for a value above 2^53."
           },
           "cloudflare-d1": {
-            "supported": true
+            "supported": true,
+            "notes": "Exact in SQL. The default driver read loses precision above 2^53."
           },
           "bun-sqlite": {
-            "supported": true
+            "supported": true,
+            "notes": "Exact in SQL. The default driver read loses precision above 2^53."
           },
           "postgresql": {
-            "supported": true
+            "supported": true,
+            "notes": "The default driver returns a string."
           },
           "mysql2": {
-            "supported": true
+            "supported": true,
+            "notes": "Exact in SQL. The default driver read loses precision above 2^53."
           },
           "hyperdrive-postgresql": {
             "supported": true
@@ -918,7 +921,7 @@
           "cloudflare-d1": {
             "supported": false,
             "notes": "MySQL-specific syntax",
-            "error": "Cannot read properties of undefined (reading 'duration')"
+            "error": "D1_ERROR: near \"DUPLICATE\": syntax error at offset 57: SQLITE_ERROR"
           },
           "bun-sqlite": {
             "supported": false,
@@ -1307,8 +1310,7 @@
             "supported": true
           },
           "mysql2": {
-            "supported": false,
-            "notes": "Foreign keys not enforced"
+            "supported": true
           },
           "hyperdrive-postgresql": {
             "supported": true
@@ -1401,15 +1403,13 @@
         "description": "Prepared statements",
         "support": {
           "better-sqlite3": {
-            "supported": false,
-            "error": "This statement does not return data. Use run() instead"
+            "supported": true
           },
           "libsql": {
             "supported": true
           },
           "pglite": {
-            "supported": false,
-            "error": "syntax error at or near \",\""
+            "supported": true
           },
           "sqlite3": {
             "supported": true
@@ -1418,15 +1418,13 @@
             "supported": true
           },
           "cloudflare-d1": {
-            "supported": false,
-            "error": "D1_ERROR: Wrong number of parameter bindings for SQL query."
+            "supported": true
           },
           "bun-sqlite": {
             "supported": true
           },
           "postgresql": {
-            "supported": false,
-            "error": "syntax error at or near \",\""
+            "supported": true
           },
           "mysql2": {
             "supported": true

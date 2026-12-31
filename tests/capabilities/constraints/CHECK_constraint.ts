@@ -13,7 +13,9 @@ export const capability: CapabilityTest = {
       try {
         await driver.exec('INSERT INTO _test_check (val) VALUES (-1)')
       }
-      catch {
+      catch (error) {
+        if (!/check constraint/i.test((error as Error).message))
+          throw error
         checkEnforced = true
       }
 

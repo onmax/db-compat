@@ -13,7 +13,9 @@ export const capability: CapabilityTest = {
       try {
         await driver.exec('INSERT INTO _test_unique (val) VALUES (1)')
       }
-      catch {
+      catch (error) {
+        if (!/unique constraint|duplicate (?:key|entry)/i.test((error as Error).message))
+          throw error
         uniqueEnforced = true
       }
 

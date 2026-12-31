@@ -1,23 +1,37 @@
 import type { CapabilityTest } from '../../types'
 
+const maxBigInt = '9223372036854775807'
+
 export const capability: CapabilityTest = {
   id: 'type_bigint',
   category: 'types',
   description: 'BIGINT type',
   async test(driver) {
+    await driver.exec('CREATE TABLE _test_bigint (val BIGINT)')
     try {
-      await driver.exec('CREATE TABLE IF NOT EXISTS _test_bigint (val BIGINT)')
-      await driver.exec('INSERT INTO _test_bigint (val) VALUES (9223372036854775807)')
-      const result = await driver.query('SELECT * FROM _test_bigint')
-      await driver.exec('DROP TABLE _test_bigint')
-      return { supported: result.rows.length >= 1 }
+      await driver.exec(`INSERT INTO _test_bigint (val) VALUES (${maxBigInt})`)
+      const textType = driver.dialect === 'mysql' ? 'CHAR' : 'TEXT'
+      const { rows } = await driver.query(`SELECT CAST(val AS ${textType}) AS val FROM _test_bigint`)
+      if (rows[0]?.val !== maxBigInt)
+        return { supported: false, notes: 'The engine did not store the exact 64-bit integer' }
+
+      try {
+        const { rows } = await driver.query('SELECT val FROM _test_bigint')
+        const value = rows[0]?.val
+        const loss = typeof value === 'number' && String(value) !== maxBigInt
+        return { supported: true, notes: loss ? 'Exact in SQL. The default driver read loses precision above 2^53.' : `The default driver returns a ${typeof value}.` }
+      }
+      catch (error) {
+        if (!(error instanceof RangeError))
+          throw error
+        return { supported: true, notes: 'Exact in SQL. The default driver read throws for a value above 2^53.' }
+      }
     }
     catch (error) {
-      try {
-        await driver.exec('DROP TABLE _test_bigint')
-      }
-      catch {}
       return { supported: false, error: (error as Error).message }
+    }
+    finally {
+      await driver.exec('DROP TABLE _test_bigint')
     }
   },
 }

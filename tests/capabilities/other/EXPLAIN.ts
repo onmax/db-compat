@@ -7,7 +7,7 @@ export const capability: CapabilityTest = {
   async test(driver) {
     try {
       const result = await driver.query('EXPLAIN SELECT 1')
-      return { supported: result.rows.length > 0 }
+      return { supported: result.rows.length > 0 && ['addr', 'QUERY PLAN', 'select_type'].some(key => Object.hasOwn(result.rows[0], key)) }
     }
     catch (error) {
       return { supported: false, error: (error as Error).message }
